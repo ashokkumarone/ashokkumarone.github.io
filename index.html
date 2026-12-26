@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ashokkumar S — Product Strategist & Associate Product Manager</title>
   <meta name="description" content="Portfolio of Ashokkumar S — Associate Product Manager & Product Strategist. Featuring 5 flagship product solutions and live interactive prototypes." />
-  
+
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111111'/><text x='50' y='68' font-size='55' font-family='-apple-system, sans-serif' font-weight='800' fill='%23ffffff' text-anchor='middle'>A</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23050a1e'/><text x='50' y='68' font-size='55' font-family='-apple-system, sans-serif' font-weight='800' fill='%23ffffff' text-anchor='middle'>A</text></svg>" />
 
   <!-- Google Fonts: SF Pro style typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,14 +23,14 @@
           colors: {
             apple: {
               white: '#ffffff',
-              canvas: '#fbfbfd',
-              card: '#f5f5f7',
-              border: 'rgba(0, 0, 0, 0.08)',
+              canvas: '#050a1e',
+              card: '#0c142e',
+              border: 'rgba(255, 255, 255, 0.14)',
               black: '#1d1d1f',
-              gray: '#5c5c66',
-              blue: '#0071e3',
+              gray: '#a9b4d0',
+              blue: '#38bdf8',
               red: '#e50914',
-              green: '#34c759'
+              green: '#34d399'
             }
           },
           fontFamily: {
@@ -48,137 +48,64 @@
   <style>
     html {
       scroll-behavior: smooth;
-      background-color: #f3f6fd;
+      background-color: #020510;
     }
     body {
-      background: linear-gradient(135deg, #f2f6ff 0%, #f8f3ff 48%, #eff8fc 100%);
-      color: #1d1d1f;
+      background-color: #020510;
+      color: #f4f7ff;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: clip; /* Modern CSS: clips horizontal spill without creating a scroll container, keeping position: sticky 100% functional */
+      overflow-x: clip; /* Keeps position: sticky 100% functional on mobile & desktop */
     }
 
     /* ========================================================= */
-    /* LIVE ANIMATED BACKGROUND: AURORA MESH + DOTS + CANVAS     */
+    /* DEEP SPACE LIVE BACKDROP (STARFIELD + NEBULA + SHOOTING)  */
     /* ========================================================= */
-    .live-bg-layer {
+    .space-bg-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 12% 18%, rgba(0, 113, 227, 0.14) 0%, transparent 55%),
-        radial-gradient(ellipse at 88% 22%, rgba(139, 92, 246, 0.15) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 92%, rgba(16, 185, 129, 0.12) 0%, transparent 55%),
-        linear-gradient(145deg, #f2f6ff 0%, #f7f3ff 50%, #eef8fc 100%);
+        radial-gradient(ellipse 80% 55% at 22% 18%, rgba(37, 99, 235, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 82% 28%, rgba(124, 58, 237, 0.15) 0%, transparent 58%),
+        radial-gradient(ellipse 90% 55% at 50% 95%, rgba(14, 165, 233, 0.10) 0%, transparent 65%),
+        linear-gradient(180deg, #02040c 0%, #04091b 45%, #020510 100%);
     }
 
-    .live-dot-grid {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(30, 41, 59, 0.085) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.12) 100%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.12) 100%);
-    }
-
-    .aurora-orb {
+    .nebula-cloud {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(78px);
+      filter: blur(95px);
       will-change: transform;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .aurora-orb-1 {
-      width: 52vw;
-      height: 52vw;
-      min-width: 340px;
-      min-height: 340px;
-      max-width: 720px;
-      max-height: 720px;
-      top: -14%;
-      left: -10%;
-      background: radial-gradient(circle, rgba(0, 113, 227, 0.34) 0%, rgba(56, 189, 248, 0.18) 52%, transparent 75%);
-      animation: auroraDrift1 16s ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-2 {
-      width: 48vw;
-      height: 48vw;
-      min-width: 320px;
-      min-height: 320px;
-      max-width: 680px;
-      max-height: 680px;
-      top: 4%;
-      right: -12%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.32) 0%, rgba(192, 132, 252, 0.18) 50%, transparent 75%);
-      animation: auroraDrift2 19s ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-3 {
-      width: 44vw;
-      height: 44vw;
-      min-width: 300px;
-      min-height: 300px;
-      max-width: 620px;
-      max-height: 620px;
-      bottom: -14%;
-      left: 8%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(52, 211, 153, 0.14) 55%, transparent 76%);
-      animation: auroraDrift3 21s ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-4 {
-      width: 40vw;
-      height: 40vw;
-      min-width: 280px;
-      min-height: 280px;
-      max-width: 560px;
-      max-height: 560px;
-      bottom: 6%;
-      right: 6%;
-      background: radial-gradient(circle, rgba(244, 114, 182, 0.25) 0%, rgba(251, 146, 60, 0.12) 52%, transparent 75%);
-      animation: auroraDrift4 17s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraDrift1 {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(18vw, 14vh, 0) scale(1.12); }
-      100% { transform: translate3d(30vw, 4vh, 0) scale(0.96); }
-    }
-    @keyframes auroraDrift2 {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(-16vw, 22vh, 0) scale(1.14); }
-      100% { transform: translate3d(-28vw, 10vh, 0) scale(0.94); }
-    }
-    @keyframes auroraDrift3 {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(16vw, -14vh, 0) scale(1.10); }
-      100% { transform: translate3d(28vw, -6vh, 0) scale(1.02); }
-    }
-    @keyframes auroraDrift4 {
-      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
-      50%  { transform: translate3d(-18vw, -16vh, 0) scale(1.15); }
-      100% { transform: translate3d(-6vw, -28vh, 0) scale(1.0); }
-    }
-
-    /* Subtle Cursor Ambient Glow on Desktop */
-    #cursor-glow {
-      position: absolute;
-      width: 460px;
-      height: 460px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(0, 113, 227, 0.14) 0%, rgba(139, 92, 246, 0.08) 42%, transparent 72%);
-      transform: translate3d(-50%, -50%, 0);
-      left: 50%;
-      top: 40%;
-      opacity: 0.7;
-      transition: opacity 0.4s ease;
       pointer-events: none;
     }
+    .nebula-1 {
+      width: 56vw;
+      height: 44vw;
+      top: -16%;
+      left: -12%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(59, 130, 246, 0.10) 48%, transparent 74%);
+      animation: nebulaDrift1 26s ease-in-out infinite alternate;
+    }
+    .nebula-2 {
+      width: 50vw;
+      height: 42vw;
+      top: 18%;
+      right: -14%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 76%);
+      animation: nebulaDrift2 30s ease-in-out infinite alternate;
+    }
+    @keyframes nebulaDrift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(14vw, 10vh, 0) scale(1.12); }
+    }
+    @keyframes nebulaDrift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-12vw, 12vh, 0) scale(1.08); }
+    }
 
-    #live-network-canvas {
+    #space-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -187,39 +114,56 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .aurora-orb { animation: none; }
+      .nebula-cloud { animation: none; }
     }
 
-    /* Smooth Frosted Pearl Glass Surfaces over Live Background */
-    .glass-pearl {
-      background: rgba(255, 255, 255, 0.66);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 20px 50px -20px rgba(30, 41, 59, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    /* Luminous Space Headlines */
+    .space-headline {
+      background: linear-gradient(180deg, #ffffff 0%, #bfd7ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(56, 189, 248, 0.18));
     }
-
-    /* OTT Collage Smooth Top Fade Mask (zero solid white box over live aurora!) */
-    .ott-collage-mask {
-      mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.85) 85%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.85) 85%, transparent 100%);
-    }
-
-    /* Headline Gradient */
-    .apple-headline {
-      background: linear-gradient(180deg, #1d1d1f 0%, #4a4a4f 100%);
+    .apple-headline-dark {
+      background: linear-gradient(180deg, #1d1d1f 0%, #43434a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Compact Apple iPhone Frame with Inner Bezel (Adaptive across Mobile & Desktop) */
+    /* Obsidian Orbital Frosted Glass */
+    .space-glass-panel {
+      background: rgba(7, 13, 32, 0.62);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(186, 214, 255, 0.15);
+      box-shadow: 0 26px 64px -20px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    }
+    .space-glass-card {
+      background: rgba(7, 13, 32, 0.64);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid rgba(186, 214, 255, 0.15);
+      box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.68), 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .space-glass-card:hover {
+      background: rgba(12, 22, 50, 0.74);
+      border-color: rgba(186, 214, 255, 0.32);
+      transform: translateY(-2px);
+      box-shadow: 0 22px 50px -16px rgba(2, 6, 23, 0.8), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+    }
+
+    /* Compact Apple iPhone Frame floating in orbit */
     .iphone-case {
       width: 168px;
       height: 344px;
-      background: #111113;
+      background: #080b14;
       border-radius: 32px;
-      border: 3px solid #38383a;
-      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 25px rgba(0, 113, 227, 0.06);
+      border: 3px solid rgba(203, 219, 255, 0.28);
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+        0 0 42px rgba(56, 189, 248, 0.18);
       position: relative;
       overflow: hidden;
       transform: translateZ(0);
@@ -242,7 +186,6 @@
       }
     }
 
-    /* Inner Screen OLED Display */
     .phone-screen-container {
       width: 100%;
       height: 100%;
@@ -251,39 +194,9 @@
       position: relative;
       background: #000000;
     }
-    @media (min-width: 640px) {
-      .phone-screen-container {
-        border-radius: 28px;
-      }
-    }
-    @media (min-width: 1024px) {
-      .phone-screen-container {
-        border-radius: 30px;
-      }
-    }
+    @media (min-width: 640px) { .phone-screen-container { border-radius: 28px; } }
+    @media (min-width: 1024px) { .phone-screen-container { border-radius: 30px; } }
 
-    .dynamic-island {
-      width: 50px;
-      height: 12px;
-      background: #000000;
-      border-radius: 6px;
-      position: absolute;
-      top: 5px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      pointer-events: none;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    }
-    @media (min-width: 1024px) {
-      .dynamic-island {
-        width: 58px;
-        height: 14px;
-        border-radius: 8px;
-      }
-    }
-
-    /* Scaled Live App iFrame inside Compact iPhone Screen */
     .phone-live-iframe {
       width: 375px;
       height: 720px;
@@ -296,70 +209,23 @@
       transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       background: #000000;
     }
-    @media (min-width: 640px) {
-      .phone-live-iframe {
-        transform: scale(0.544);
-      }
-    }
-    @media (min-width: 1024px) {
-      .phone-live-iframe {
-        transform: scale(0.576);
-      }
+    @media (min-width: 640px) { .phone-live-iframe { transform: scale(0.544); } }
+    @media (min-width: 1024px) { .phone-live-iframe { transform: scale(0.576); } }
+
+    /* Google G subtle cosmic halo over dark space */
+    .google-watermark-space {
+      filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.14));
     }
 
-    /* Frameless Apple Cards on White */
-    .apple-card-light {
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 20px;
-      box-shadow: 0 16px 40px -18px rgba(30, 41, 59, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .apple-card-light:hover {
-      background: rgba(255, 255, 255, 0.80);
-      transform: translateY(-2px);
-      box-shadow: 0 20px 44px -16px rgba(30, 41, 59, 0.16), 0 1px 0 rgba(255, 255, 255, 1) inset;
+    /* OTT Collage Mask inside Moonlight Studio Panel */
+    .ott-collage-mask {
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0,0,0,0.4) 32%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.9) 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0,0,0,0.4) 32%, rgba(0,0,0,1) 48%, rgba(0,0,0,0.9) 88%, transparent 100%);
     }
 
-    /* Razor-Sharp Geometric Google Watermark (Architectural Vector, Zero Blur) */
-    .watermark-google-light {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 440px;
-      height: 440px;
-      pointer-events: none;
-      opacity: 0.055;
-      z-index: 0;
-      filter: none; /* Authentic sharp geometry, no blurry haze */
-    }
-    @media (max-width: 640px) {
-      .watermark-google-light {
-        width: 280px;
-        height: 280px;
-        opacity: 0.06;
-      }
-    }
-    .watermark-netflix-light {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 440px;
-      height: 440px;
-      pointer-events: none;
-      opacity: 0.12;
-      z-index: 0;
-      filter: blur(6px);
-    }
-
-    /* Mind-map Pillar Compact Pill */
     .mindmap-pillar {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      background: rgba(251, 251, 253, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 11px;
@@ -374,715 +240,695 @@
       border-color: rgba(229, 9, 20, 0.4);
       background: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(229, 9, 20, 0.08);
+      box-shadow: 0 4px 10px rgba(229, 9, 20, 0.10);
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #f3f6fd; }
-    ::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #86868b; }
+    /* ========================================================= */
+    /* LAST-PAGE RISING EARTH HORIZON (NASA ISS PUBLIC DOMAIN)   */
+    /* ========================================================= */
+    .earth-horizon-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 290px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .earth-horizon-wrap { height: 340px; }
+    }
+    @media (min-width: 1024px) {
+      .earth-horizon-wrap { height: 370px; }
+    }
+
+    .earth-atmosphere-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -35%;
+      width: 145vw;
+      max-width: 2400px;
+      height: 115%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse 52% 48% at 50% 52%, rgba(56, 189, 248, 0.34) 0%, rgba(37, 99, 235, 0.20) 36%, rgba(14, 165, 233, 0.06) 58%, transparent 74%);
+      filter: blur(26px);
+      animation: atmospherePulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes atmospherePulse {
+      0%   { opacity: 0.72; }
+      100% { opacity: 1.0; }
+    }
+
+    .earth-horizon-img {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 100%;
+      min-width: 960px;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: translateX(-50%) translateY(var(--earth-lift, 0px));
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 42%, rgba(0,0,0,1) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 42%, rgba(0,0,0,1) 100%);
+      opacity: 0.92;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    .earth-footer-scrim {
+      position: absolute;
+      inset-x: 0;
+      bottom: 0;
+      height: 76px;
+      background: linear-gradient(to top, rgba(2, 5, 16, 0.80) 0%, rgba(2, 5, 16, 0.35) 55%, transparent 100%);
+    }
+
+    /* Subtle text shadow for readability over stars/Earth */
+    .space-text-shadow {
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Custom Scrollbar matching Deep Space */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #020510; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 179, 255, 0.28); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 179, 255, 0.50); }
   </style>
 </head>
 
-<body class="selection:bg-apple-blue selection:text-white">
+<body class="selection:bg-sky-400 selection:text-slate-950">
 
-  <!-- Subtle Live Scroll Progress Hairline -->
-  <div id="scroll-progress-bar" class="fixed top-0 left-0 h-[2.5px] z-50 w-0 bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] pointer-events-none"></div>
+  <!-- Orbital Scroll Progress Hairline -->
+  <div id="scroll-progress-bar" class="fixed top-0 left-0 h-[2px] z-50 w-0 bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-[#c084fc] pointer-events-none shadow-[0_0_10px_rgba(56,189,248,0.65)]"></div>
 
-  <!-- Fixed Full-Page Live Animated Background (Aurora Mesh + Dot Grid + Particle Network) -->
-  <div class="live-bg-layer" aria-hidden="true">
-    <div class="aurora-orb aurora-orb-1"></div>
-    <div class="aurora-orb aurora-orb-2"></div>
-    <div class="aurora-orb aurora-orb-3"></div>
-    <div class="aurora-orb aurora-orb-4"></div>
-    <div class="live-dot-grid"></div>
-    <div id="cursor-glow"></div>
-    <canvas id="live-network-canvas"></canvas>
+  <!-- Fixed Full-Page Live Space Backdrop (Twinkling Starfield + Nebula + Shooting Stars) -->
+  <div class="space-bg-layer" aria-hidden="true">
+    <div class="nebula-cloud nebula-1"></div>
+    <div class="nebula-cloud nebula-2"></div>
+    <canvas id="space-canvas"></canvas>
   </div>
 
   <main class="relative z-10">
 
-  <!-- ========================================================= -->
-  <!-- HERO (RESPONSIVE, DEVICE-ADAPTIVE, NO PERIOD DOTS) -->
-  <!-- ========================================================= -->
-  <section id="hero" class="min-h-[85vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 pt-20 pb-12 sm:pt-16 sm:pb-16 max-w-5xl mx-auto w-full text-center relative">
-    
-    <!-- Clean Minimalist Social Icons (Unobtrusive, top-right, no bar, no background) -->
-    <div class="absolute top-5 right-4 sm:top-8 sm:right-6 flex items-center gap-4 sm:gap-5 z-20">
-      <a href="https://linkedin.com/in/ashokkumarone" target="_blank" rel="noopener noreferrer" 
-         class="text-apple-gray hover:text-[#0a66c2] transition-colors p-1" title="LinkedIn">
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      </a>
-
-      <a href="https://github.com/ashokkumarone" target="_blank" rel="noopener noreferrer" 
-         class="text-apple-gray hover:text-apple-black transition-colors p-1" title="GitHub">
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </a>
-
-      <a href="mailto:ashokkumarone@outlook.com" 
-         class="text-apple-gray hover:text-apple-blue transition-colors p-1" title="Email: ashokkumarone@outlook.com">
-        <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-        </svg>
-      </a>
-    </div>
-
-    <!-- Role Subtitle Badge -->
-    <p class="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-apple-gray mb-4 sm:mb-6 font-semibold">
-      Ashokkumar S · Associate Product Manager & Product Strategist
-    </p>
-
-    <!-- Main Headline (Adaptive sizing, No period dots) -->
-    <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.06] mb-6 sm:mb-8">
-      <span class="apple-headline">Think in systems</span><br />
-      <span class="text-apple-black">Ship in reality</span>
-    </h1>
-
-    <!-- Pure Product Narrative -->
-    <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg lg:text-xl text-apple-gray font-normal leading-relaxed mb-8 sm:mb-10 px-2 sm:px-0">
-      Product Strategist building zero-to-one consumer streaming engines, enterprise fintech systems, and Big-Tech retention frameworks with deep architectural rigor.
-    </p>
-
-    <!-- Proof Points (Clean text, No numbers, No dots) -->
-    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 lg:gap-10 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-apple-gray">
-      <span class="text-apple-black font-semibold">Flagship Product Solutions</span>
-      <span class="text-black/15">/</span>
-      <span class="text-apple-black font-semibold">Live Production Applications</span>
-      <span class="text-black/15">/</span>
-      <span class="text-apple-black font-semibold">Systems Architecture & Strategy</span>
-    </div>
-
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- 3-IN-1 STICKY IPHONE STAGE (TUNING ➔ FLUX ➔ ONEBANK) -->
-  <!-- SCROLL-DRIVEN PINNED PHONE EXPERIENCE ON ALL DEVICES -->
-  <!-- ========================================================= -->
-  <section id="streaming-stage" class="relative min-h-[300vh] border-y border-slate-900/[0.06]">
-    
-    <!-- Sticky Viewport Stage (Pinned Phone & Crossfading Content on Scroll) -->
-    <div class="sticky top-0 h-screen flex flex-col justify-center items-center px-4 sm:px-6 max-w-6xl mx-auto w-full overflow-hidden">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center w-full">
-        
-        <!-- EDITORIAL STORIES (CSS GRID STACK: AUTO-SIZES TO TALLEST STORY, ZERO OVERLAP EVER) -->
-        <div class="lg:col-span-8 grid items-center glass-pearl rounded-2xl sm:rounded-3xl p-3 sm:p-6 lg:p-8 lg:min-h-[380px] text-center lg:text-left">
-          
-          <!-- STORY 1: TUNING MUSIC -->
-          <div id="story-tuning" class="col-start-1 row-start-1 flex flex-col justify-center transition-opacity duration-300">
-            <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-emerald-600 mb-1 sm:mb-2 font-semibold">
-              Social Audio Layer
-            </p>
-            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-apple-black mb-1 sm:mb-2">
-              Tuning Music
-            </h2>
-            <p class="text-xs sm:text-base lg:text-xl font-medium text-apple-gray mb-2 sm:mb-3 lg:mb-4">
-              "No keyboard. Just music." — Turning songs into conversational currency.
-            </p>
-
-            <div class="space-y-2 sm:space-y-2.5 lg:space-y-3.5 text-[11px] sm:text-xs lg:text-sm text-apple-gray leading-relaxed text-left">
-              <p>
-                <strong class="text-apple-black font-medium">The Friction:</strong> Streaming music is emotionally resonant yet completely anti-social. Sharing a track link on WhatsApp dumps recipients into an external app, losing the exact 15-second lyric moment that sparked the feeling.
-              </p>
-              <p>
-                <strong class="text-apple-black font-medium">The Innovation:</strong> Tuning turns song timestamps and lyrics into the messaging layer itself. Users share pinned lyric moments, react with contextual emojis, and chat without ever pausing playback.
-              </p>
-              <p>
-                <strong class="text-apple-black font-medium">Product Rigor:</strong> Normalized relational SQL schema (<code class="text-emerald-700 font-mono text-xs">Users</code>, <code class="text-emerald-700 font-mono text-xs">Songs</code>, <code class="text-emerald-700 font-mono text-xs">TuningLogs</code>) + freemium conversion model projecting Daily Active User lift and longer session lengths.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2.5 sm:mt-4">
-              <a href="https://ashokkumarone.github.io/Tuning-Music/" target="_blank" rel="noopener noreferrer"
-                 class="px-3.5 py-1.5 rounded-full bg-apple-black text-white text-[10px] sm:text-xs font-semibold hover:opacity-90 transition-all inline-flex items-center gap-1 shadow-xs">
-                <span>Open Live App</span>
-                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-              <a href="https://github.com/ashokkumarone/Tuning-Music/blob/main/Tuning_Product_Requirements.md" target="_blank" rel="noopener noreferrer"
-                 class="px-3 py-1.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black text-[10px] sm:text-xs font-mono font-semibold hover:bg-black/[0.09] transition-all inline-flex items-center gap-1">
-                <span>PRD & SQL</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- STORY 2: FLUX -->
-          <div id="story-flux" class="col-start-1 row-start-1 opacity-0 pointer-events-none flex flex-col justify-center transition-opacity duration-300">
-            <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-apple-blue mb-1 sm:mb-2 font-semibold">
-              Consumer Streaming Engine
-            </p>
-            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-apple-black mb-1 sm:mb-2">
-              Flux
-            </h2>
-            <p class="text-xs sm:text-base lg:text-xl font-medium text-apple-gray mb-2 sm:mb-3 lg:mb-4">
-              Zero-latency Video ⇄ Audio switching with fair creator economics.
-            </p>
-
-            <div class="space-y-2 sm:space-y-2.5 lg:space-y-3.5 text-[11px] sm:text-xs lg:text-sm text-apple-gray leading-relaxed text-left">
-              <p>
-                <strong class="text-apple-black font-medium">The Friction:</strong> Consumers juggle video (YouTube) and audio (Spotify/Podcasts) across siloed platforms. When commuting or multitasking with the screen off, video players force unnecessary screen rendering, wasting 74–95% mobile data (360p–720p vs audio-only) and draining battery.
-              </p>
-              <p>
-                <strong class="text-apple-black font-medium">The Innovation:</strong> A unified playback engine that switches between video and background audio instantly without losing millisecond playback state.
-              </p>
-              <p>
-                <strong class="text-apple-black font-medium">Algorithmic Monetization:</strong> Features the "Active Audience Framework" and depth-weighted Creator Fair Pay algorithm, replacing impression vanity metrics with watch-time depth to reward quality creators.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2.5 sm:mt-4">
-              <a href="https://ashokkumarone.github.io/Flux/" target="_blank" rel="noopener noreferrer"
-                 class="px-3.5 py-1.5 rounded-full bg-apple-black text-white text-[10px] sm:text-xs font-semibold hover:opacity-90 transition-all inline-flex items-center gap-1 shadow-xs">
-                <span>Open Live App</span>
-                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-              <a href="https://github.com/ashokkumarone/Flux/blob/main/strategy/Flux_Product_Strategy_Case_Study.pdf" target="_blank" rel="noopener noreferrer"
-                 class="px-3 py-1.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black text-[10px] sm:text-xs font-mono font-semibold hover:bg-black/[0.09] transition-all inline-flex items-center gap-1">
-                <span>Case Study PDF</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- STORY 3: ONEBANK -->
-          <div id="story-onebank" class="col-start-1 row-start-1 opacity-0 pointer-events-none flex flex-col justify-center transition-opacity duration-300">
-            <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-blue-600 mb-1 sm:mb-2 font-semibold">
-              Enterprise FinTech Flagship
-            </p>
-            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-apple-black mb-1 sm:mb-2">
-              OneBank
-            </h2>
-            <p class="text-xs sm:text-base lg:text-xl font-medium text-apple-gray mb-2 sm:mb-3 lg:mb-4">
-              Enterprise Core Banking Solution & Universal Request Tracker.
-            </p>
-
-            <div class="space-y-2 sm:space-y-2.5 lg:space-y-3.5 text-[11px] sm:text-xs lg:text-sm text-apple-gray leading-relaxed text-left">
-              <p>
-                <strong class="text-apple-black font-medium">The Operational Problem:</strong> Retail branch banking operations suffer from severe fragmentation. Customer service requests get siloed across non-communicative legacy CBS terminals without unified end-to-end visibility.
-              </p>
-              <p>
-                <strong class="text-apple-black font-medium">The Innovation:</strong> Replaces handover amnesia with an immutable branch-wide Request Tracker featuring real-time SLA aging clocks, instant cross-desk reassignment, and audit trails — designed to eliminate handover leakage toward near-zero.
-              </p>
-              <p>
-                <strong class="text-apple-black font-medium">Architectural Rigor:</strong> Built with React 19, TypeScript, and Tailwind CSS. Features 7-step e-KYC digital onboarding, universal CBS account search across 7 tiers, and live FD/RD compounding calculations.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2.5 sm:mt-4">
-              <a href="https://ashokkumarone.github.io/OneBank/" target="_blank" rel="noopener noreferrer"
-                 class="px-3.5 py-1.5 rounded-full bg-apple-black text-white text-[10px] sm:text-xs font-semibold hover:opacity-90 transition-all inline-flex items-center gap-1 shadow-xs">
-                <span>Open Live App</span>
-                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-              <a href="https://github.com/ashokkumarone/OneBank" target="_blank" rel="noopener noreferrer"
-                 class="px-3 py-1.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black text-[10px] sm:text-xs font-mono font-semibold hover:bg-black/[0.09] transition-all inline-flex items-center gap-1">
-                <span>GitHub & Specs</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- RIGHT SIDE: REALISTIC SLEEK IPHONE (SCALED LIVE APPS INSIDE PHONE) -->
-        <div class="lg:col-span-4 flex justify-center items-center">
-          <div class="iphone-case">
-            <!-- Screen OLED Container with clean rounded corners -->
-            <div class="phone-screen-container relative w-full h-full overflow-hidden bg-black flex flex-col">
-              
-              <!-- AUTHENTIC iOS STATUS BAR (TIME, DYNAMIC ISLAND, SIGNAL TOWER, WIFI, BATTERY) -->
-              <div class="h-[25px] w-full flex items-center justify-between px-3 bg-black z-40 select-none shrink-0 border-b border-white/[0.04]">
-                <!-- Time 9:41 -->
-                <span class="text-[9.5px] font-semibold text-white tracking-tight">9:41</span>
-
-                <!-- Dynamic Island Center Notch -->
-                <div class="w-[50px] h-[12px] bg-[#0d0d0f] rounded-full border border-white/[0.08] shadow-inner"></div>
-
-                <!-- Signal Tower, Wi-Fi & Battery -->
-                <div class="flex items-center gap-1.5">
-                  <!-- Cellular Tower Signal Bars -->
-                  <svg class="w-3 h-2.5 fill-white" viewBox="0 0 17 12">
-                    <rect x="0" y="9" width="2.5" height="3" rx="0.5"/>
-                    <rect x="4" y="6.5" width="2.5" height="5.5" rx="0.5"/>
-                    <rect x="8" y="3.5" width="2.5" height="8.5" rx="0.5"/>
-                    <rect x="12" y="0.5" width="2.5" height="11.5" rx="0.5"/>
-                  </svg>
-
-                  <!-- Wi-Fi Icon -->
-                  <svg class="w-3 h-2.5 fill-white" viewBox="0 0 16 12">
-                    <path d="M8 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3.5-3.2a5 5 0 0 1 7 0 .8.8 0 0 1-1.1 1.1 3.5 3.5 0 0 0-4.8 0 .8.8 0 0 1-1.1-1.1zm-3.2-3.2a9.5 9.5 0 0 1 13.4 0 .8.8 0 0 1-1.1 1.1 8 8 0 0 0-11.2 0 .8.8 0 0 1-1.1-1.1z"/>
-                  </svg>
-
-                  <!-- Battery Icon with Level Indicator -->
-                  <div class="w-4 h-2 border border-white/80 rounded-[3px] p-[0.8px] flex items-center relative">
-                    <div class="w-full h-full bg-white rounded-[1.5px]"></div>
-                    <div class="w-[1.5px] h-1 bg-white/80 absolute -right-[2.5px] top-[2px] rounded-r-[0.5px]"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- INNER APP VIEWPORT (BELOW STATUS BAR, ABOVE HOME BAR) -->
-              <div class="relative flex-1 w-full overflow-hidden bg-black">
-                <!-- Live Tuning Music App inside Phone -->
-                <iframe id="iframe-tuning" src="https://ashokkumarone.github.io/Tuning-Music/index.html" class="phone-live-iframe" style="opacity: 1; z-index: 20;" title="Tuning Music Live App" loading="eager"></iframe>
-
-                <!-- Live Flux Streaming App inside Phone -->
-                <iframe id="iframe-flux" src="https://ashokkumarone.github.io/Flux/index.html" class="phone-live-iframe" style="opacity: 0; z-index: 10;" title="Flux Streaming Live App" loading="eager"></iframe>
-
-                <!-- Live OneBank FinTech App inside Phone -->
-                <iframe id="iframe-onebank" src="https://ashokkumarone.github.io/OneBank/index.html" class="phone-live-iframe" style="opacity: 0; z-index: 10;" title="OneBank Enterprise FinTech Live App" loading="eager"></iframe>
-              </div>
-
-              <!-- AUTHENTIC iOS HOME BAR / NAVIGATION BUTTON -->
-              <div class="h-[15px] w-full flex items-center justify-center bg-black z-40 select-none shrink-0 border-t border-white/[0.04]">
-                <div class="w-14 h-[3.5px] bg-white/70 rounded-full"></div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECTION: GOOGLE PRODUCT STRATEGY (SLIDE-FIT VIEWPORT, CRISP GOOGLE IDENTITY) -->
-  <!-- ========================================================= -->
-  <section id="google-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden border-t border-slate-900/[0.06]">
-    
-    <!-- User Requested: Google Logo Centered in Background (Just like OTT page background) -->
-    <div id="google-bg-container" class="absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
-      <svg class="w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] md:w-[560px] md:h-[560px] opacity-[0.20] select-none" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
-        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
-      </svg>
-    </div>
-
-    <div class="relative z-10 w-full">
-      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-apple-black mb-2.5 sm:mb-3">
-          Google Product Strategy
-        </h2>
-        <p class="text-xs sm:text-sm text-apple-gray leading-relaxed max-w-xl mx-auto px-2 sm:px-0">
-          4 Comprehensive PRDs injecting micro-social retention loops into high-volume Google utilities with interactive Shorts UX.
-        </p>
-      </div>
-
-      <!-- 4 Clean Frameless Splits on White with Brand Color Accents -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6 sm:mb-8">
-        
-        <!-- Case 1: GPay Gifting (Google Blue) -->
-        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#4285F4] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <h3 class="text-base font-bold text-apple-black">GPay Gifting</h3>
-              <span class="w-2 h-2 rounded-full bg-[#4285F4]"></span>
-            </div>
-            <p class="text-xs text-apple-gray leading-relaxed">
-              Transforms transactional UPI payments into conversational, gamified gifting envelopes with merchant-sponsored cashback surprises.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-black/[0.05] text-[10px] font-mono text-blue-700 font-semibold">
-            P2P Retention & Monetization
-          </div>
-        </div>
-
-        <!-- Case 2: Search Campus Guild (Google Green) -->
-        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#34A853] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <h3 class="text-base font-bold text-apple-black">Search Campus Guild</h3>
-              <span class="w-2 h-2 rounded-full bg-[#34A853]"></span>
-            </div>
-            <p class="text-xs text-apple-gray leading-relaxed">
-              Hyper-local, verified university micro-communities embedded directly in Google Search results to capture student discussions.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-black/[0.05] text-[10px] font-mono text-emerald-700 font-semibold">
-            Hyper-Local Community
-          </div>
-        </div>
-
-        <!-- Case 3: Shorts Smart Bar (Google Red) -->
-        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#EA4335] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <h3 class="text-base font-bold text-apple-black">Shorts Smart Bar</h3>
-              <span class="w-2 h-2 rounded-full bg-[#EA4335]"></span>
-            </div>
-            <p class="text-xs text-apple-gray leading-relaxed">
-              Contextual audio scrubbers and timestamp-anchored comment threads to solve the completion drop-off in 60s shorts.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-black/[0.05] text-[10px] font-mono text-red-700 font-semibold">
-            Interactive UX Flow
-          </div>
-        </div>
-
-        <!-- Case 4: Meet Couple Pack (Google Yellow/Amber) -->
-        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#FBBC05] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <h3 class="text-base font-bold text-apple-black">Meet Couple Pack</h3>
-              <span class="w-2 h-2 rounded-full bg-[#FBBC05]"></span>
-            </div>
-            <p class="text-xs text-apple-gray leading-relaxed">
-              Low-latency shared media canvas and synchronized watch parties tailored for long-distance relationships.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-black/[0.05] text-[10px] font-mono text-amber-700 font-semibold">
-            Synchronous Co-Viewing
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Action Row -->
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="https://ashokkumarone.github.io/Google-Product-Strategy-Cases/index.html" target="_blank" rel="noopener noreferrer" 
-           class="px-6 py-2.5 rounded-full bg-apple-black text-white font-semibold text-xs uppercase tracking-wider hover:opacity-90 transition-all flex items-center gap-2 shadow-sm">
-          <span>Explore Google Cases Portal</span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
-        <a href="https://github.com/ashokkumarone/Google-Product-Strategy-Cases" target="_blank" rel="noopener noreferrer" 
-           class="px-5 py-2.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black font-semibold text-xs font-mono hover:bg-black/[0.08] transition-all flex items-center gap-2">
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span>GitHub Repository</span>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECTION: OTT INDIA DISRUPTION (RESPONSIVE VIEWPORT WITH BG IMAGE SUPPORT) -->
-  <!-- ========================================================= -->
-  <section id="ott-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden border-t border-slate-900/[0.06]">
-    
-    <!-- User Uploaded OTT Streaming Landscape Background (Masked smoothly on top so aurora flows seamlessly!) -->
-    <div id="ott-bg-container" class="ott-collage-mask absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
-      <img src="assets/ott_background.jpg" alt="OTT India Streaming Platforms Landscape" 
-           class="w-full max-w-4xl h-auto object-contain opacity-[0.18] mix-blend-multiply select-none translate-y-12 sm:translate-y-16" />
-    </div>
-
-    <div class="relative z-10 w-full max-w-5xl mx-auto">
-      
-      <!-- Headline & Subtitle -->
-      <div class="text-center max-w-3xl mx-auto mb-6">
-        <p class="text-xs font-mono uppercase tracking-[0.25em] text-red-600 font-semibold mb-2">
-          Media Economics & Anti-Piracy Framework
-        </p>
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-apple-black mb-3">
-          OTT India Disruption Strategy
-        </h2>
-        <p class="text-xs sm:text-sm text-[#42424a] font-medium leading-relaxed max-w-2xl mx-auto">
-          Overcoming India's 24% Paid-Conversion Ceiling & ₹8,700 Cr Piracy Leakage via a 12-Pillar Operational Framework.
-        </p>
-      </div>
-
-      <!-- 4 Compact Market Metrics Bar -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 max-w-3xl mx-auto">
-        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
-          <div class="text-xl sm:text-2xl font-black text-apple-black">600M+</div>
-          <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Addressable Users</div>
-        </div>
-        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
-          <div class="text-xl sm:text-2xl font-black text-red-600">₹8,700 Cr</div>
-          <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Piracy Leak</div>
-        </div>
-        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
-          <div class="text-xl sm:text-2xl font-black text-apple-black">24%</div>
-          <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Paid Conversion</div>
-        </div>
-        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
-          <div class="text-xl sm:text-2xl font-black text-blue-600">16%</div>
-          <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Revenue CAGR</div>
-        </div>
-      </div>
-
-      <!-- 12 STRATEGIC PILLARS: 4 COMPACT COLUMNS (HEADINGS ONLY) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-        
-        <!-- Cluster 1: Habit & Release -->
-        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-600 mb-2.5 font-mono">
-            Habit & Release
-          </h4>
-          <div class="space-y-1.5">
-            <div class="mindmap-pillar"><i data-lucide="calendar" class="w-3.5 h-3.5 text-red-500"></i><span>Daily Episode Release</span></div>
-            <div class="mindmap-pillar"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-500"></i><span>Festival Season Window</span></div>
-            <div class="mindmap-pillar"><i data-lucide="film" class="w-3.5 h-3.5 text-red-500"></i><span>Theatre Hijack Strategy</span></div>
-          </div>
-        </div>
-
-        <!-- Cluster 2: Localization -->
-        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-2.5 font-mono">
-            Localization
-          </h4>
-          <div class="space-y-1.5">
-            <div class="mindmap-pillar"><i data-lucide="languages" class="w-3.5 h-3.5 text-blue-500"></i><span>In-House Polyglot AI</span></div>
-            <div class="mindmap-pillar"><i data-lucide="clapperboard" class="w-3.5 h-3.5 text-blue-500"></i><span>Platform-as-Producer</span></div>
-            <div class="mindmap-pillar"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-500"></i><span>Regional Dubbed Rotation</span></div>
-          </div>
-        </div>
-
-        <!-- Cluster 3: IP Defense -->
-        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-600 mb-2.5 font-mono">
-            IP Defense
-          </h4>
-          <div class="space-y-1.5">
-            <div class="mindmap-pillar"><i data-lucide="shield-alert" class="w-3.5 h-3.5 text-red-500"></i><span>Copyright AI Shield</span></div>
-            <div class="mindmap-pillar"><i data-lucide="eye" class="w-3.5 h-3.5 text-red-500"></i><span>Taste-Before-Subscribe</span></div>
-            <div class="mindmap-pillar"><i data-lucide="award" class="w-3.5 h-3.5 text-red-500"></i><span>Hero Regional Promos</span></div>
-          </div>
-        </div>
-
-        <!-- Cluster 4: Sachet Pricing -->
-        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-2.5 font-mono">
-            Sachet Pricing
-          </h4>
-          <div class="space-y-1.5">
-            <div class="mindmap-pillar"><i data-lucide="tag" class="w-3.5 h-3.5 text-emerald-600"></i><span>India-Only ₹49 Micro-Tier</span></div>
-            <div class="mindmap-pillar"><i data-lucide="users" class="w-3.5 h-3.5 text-emerald-600"></i><span>Couple Pack ₹499</span></div>
-            <div class="mindmap-pillar"><i data-lucide="package" class="w-3.5 h-3.5 text-emerald-600"></i><span>Emerging Brand Bundles</span></div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Action Row -->
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="https://ashokkumarone.github.io/OTT-India-Disruption-Strategy/index.html" target="_blank" rel="noopener noreferrer" 
-           class="px-6 py-2.5 rounded-full bg-apple-black text-white font-semibold text-xs uppercase tracking-wider hover:opacity-90 transition-all flex items-center gap-2 shadow-sm">
-          <span>Open Strategy Portal</span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
-        <a href="https://github.com/ashokkumarone/OTT-India-Disruption-Strategy" target="_blank" rel="noopener noreferrer" 
-           class="px-5 py-2.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black font-semibold text-xs font-mono hover:bg-black/[0.08] transition-all flex items-center gap-2">
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span>GitHub Repository</span>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
     <!-- ========================================================= -->
-  <!-- SECTION: ABOUT ASHOKKUMAR S (APPLE KEYNOTE EDITORIAL) -->
-  <!-- ========================================================= -->
-  <!-- ========================================================= -->
-  <!-- SECTION: ABOUT ASHOKKUMAR S (ADAPTIVE COMPACT KEYNOTE LAYOUT) -->
-  <!-- ========================================================= -->
-  <section id="about" class="py-10 lg:py-8 min-h-0 lg:min-h-screen flex flex-col justify-center lg:justify-between px-4 sm:px-6 max-w-5xl mx-auto w-full relative gap-5 lg:gap-0 border-t border-slate-900/[0.06]">
-    
-    <div>
-      <!-- Section Header (Clean Apple Keynote Headline) -->
-      <div class="text-center max-w-3xl mx-auto mb-5">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-apple-black mb-2">
-          <span class="apple-headline">Strategist by instinct</span><br />
-          <span class="text-apple-black">Builder by discipline</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-apple-gray leading-relaxed max-w-xl mx-auto">
-          Bridging user empathy, systems architecture, and platform economics to take products from zero to one.
-        </p>
-      </div>
+    <!-- HERO (FULL-VIEWPORT SPACE KEYNOTE, CLEAN & MINIMAL)       -->
+    <!-- ========================================================= -->
+    <section id="hero" class="min-h-[100dvh] flex flex-col justify-center px-4 sm:px-6 pt-20 pb-14 sm:pt-16 sm:pb-16 max-w-5xl mx-auto w-full text-center relative">
+      
+      <!-- Clean Minimalist Social Icons (No bar, no background) -->
+      <div class="absolute top-5 right-4 sm:top-8 sm:right-6 flex items-center gap-4 sm:gap-5 z-20">
+        <a href="https://linkedin.com/in/ashokkumarone" target="_blank" rel="noopener noreferrer"
+           class="text-slate-300/80 hover:text-sky-300 transition-colors p-1" title="LinkedIn">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
 
-      <!-- Unified 1-Card Profile: About (Education + Experience) & Certifications Together -->
-      <div class="apple-card-light p-5 sm:p-6 mb-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          <!-- Left Column: About (Education & Experience) -->
-          <div class="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-black/[0.06]">
-                <i data-lucide="user" class="w-4 h-4 text-apple-black"></i>
-                <h3 class="text-xs font-mono uppercase tracking-widest text-apple-black font-bold">
-                  <span>About</span>
-                </h3>
-              </div>
-              <div class="space-y-2.5 text-xs sm:text-sm text-apple-gray leading-relaxed">
-                <p>
-                  Graduated with a <strong class="text-apple-black font-semibold">B.E. in Computer Science</strong> and shaped by retail banking experience at <strong class="text-apple-black font-semibold">DBS Bank India</strong>, I approach product strategy from ground-floor operational truth and robust systems engineering.
-                </p>
-                <p>
-                  At DBS, working across customer onboarding, KYC lifecycles, and branch operations demonstrated how friction impacts conversion. I combine systems architecture with quantitative PRDs to validate hypotheses and build scalable zero-to-one solutions.
-                </p>
-              </div>
-            </div>
-          </div>
+        <a href="https://github.com/ashokkumarone" target="_blank" rel="noopener noreferrer"
+           class="text-slate-300/80 hover:text-white transition-colors p-1" title="GitHub">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
 
-          <!-- Right Column: Certifications (Seamlessly integrated in the same card) -->
-          <div class="lg:col-span-6 lg:border-l lg:border-black/[0.06] lg:pl-6 pt-4 lg:pt-0 border-t lg:border-t-0 border-black/[0.06]">
-            <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-black/[0.06]">
-              <i data-lucide="award" class="w-4 h-4 text-apple-black"></i>
-              <h3 class="text-xs font-mono uppercase tracking-widest text-apple-black font-bold">
-                <span>Certifications</span>
-              </h3>
-            </div>
-
-            <div class="space-y-2.5">
-              <!-- PMI -->
-              <div>
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold font-mono text-[9px] uppercase tracking-wider">
-                    PMI
-                  </span>
-                  <span class="text-[11px] font-bold text-apple-black">Project Management Institute</span>
-                </div>
-                <ul class="space-y-0.5 text-[11px] text-apple-gray pl-2.5 border-l-2 border-blue-500/30">
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-blue-500 font-bold">·</span>
-                    <span>The AI-Native Product Manager's Toolkit</span>
-                  </li>
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-blue-500 font-bold">·</span>
-                    <span>Becoming an AI-First Product Leader</span>
-                  </li>
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-blue-500 font-bold">·</span>
-                    <span>Technology for Product Managers</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- IIBA -->
-              <div>
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold font-mono text-[9px] uppercase tracking-wider">
-                    IIBA
-                  </span>
-                  <span class="text-[11px] font-bold text-apple-black">International Institute of Business Analysis (IIBA®)</span>
-                </div>
-                <ul class="text-[11px] text-apple-gray pl-2.5 border-l-2 border-emerald-500/30">
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-emerald-500 font-bold">·</span>
-                    <span>Becoming a Product Manager: A Complete Guide</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- LinkedIn Learning -->
-              <div>
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 font-bold font-mono text-[9px] uppercase tracking-wider">
-                    LinkedIn
-                  </span>
-                  <span class="text-[11px] font-bold text-apple-black">LinkedIn Learning</span>
-                </div>
-                <ul class="text-[11px] text-apple-gray pl-2.5 border-l-2 border-sky-500/30">
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-sky-500 font-bold">·</span>
-                    <span>Transitioning to Product Management</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- IBM Coursera (No grade/mark) -->
-              <div>
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-700 font-bold font-mono text-[9px] uppercase tracking-wider">
-                    IBM
-                  </span>
-                  <span class="text-[11px] font-bold text-apple-black">IBM (Coursera)</span>
-                </div>
-                <ul class="text-[11px] text-apple-gray pl-2.5 border-l-2 border-violet-500/30">
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-violet-500 font-bold">·</span>
-                    <span>Excel Basics for Data Analysis</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Centered Contact Action Buttons (Get in Touch, LinkedIn, GitHub) -->
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="mailto:ashokkumarone@outlook.com" 
-           class="px-5 py-2.5 rounded-full bg-apple-black text-white font-semibold text-xs uppercase tracking-wider hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 shadow-sm"
-           title="Email: ashokkumarone@outlook.com">
-          <svg class="w-3.5 h-3.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <a href="mailto:ashokkumarone@outlook.com"
+           class="text-slate-300/80 hover:text-sky-300 transition-colors p-1" title="Email: ashokkumarone@outlook.com">
+          <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
             <rect width="20" height="16" x="2" y="4" rx="2"></rect>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
-          <span>Get in Touch</span>
-        </a>
-
-        <a href="https://linkedin.com/in/ashokkumarone" target="_blank" rel="noopener noreferrer" 
-           class="px-4 py-2.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black font-semibold text-xs font-mono hover:bg-black/[0.08] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-
-        <a href="https://github.com/ashokkumarone" target="_blank" rel="noopener noreferrer" 
-           class="px-4 py-2.5 rounded-full bg-black/[0.05] border border-black/10 text-apple-black font-semibold text-xs font-mono hover:bg-black/[0.08] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span>GitHub</span>
         </a>
       </div>
-    </div>
 
-    <!-- Footer seamlessly inside the 100vh section -->
-    <footer class="pt-3 pb-1 w-full text-center border-t border-black/[0.06] mt-3">
-      <p class="text-[11px] font-mono text-apple-gray">
-        © 2026 Ashokkumar S · Built with intention · Deployed on GitHub Pages
+      <!-- Role Subtitle Badge -->
+      <p class="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-sky-200/80 mb-4 sm:mb-6 font-semibold space-text-shadow">
+        Ashokkumar S · Associate Product Manager & Product Strategist
       </p>
-    </footer>
 
-  </section>
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.06] mb-6 sm:mb-8">
+        <span class="space-headline">Think in systems</span><br />
+        <span class="text-white space-text-shadow">Ship in reality</span>
+      </h1>
+
+      <!-- Pure Product Narrative -->
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg lg:text-xl text-slate-300/90 font-normal leading-relaxed mb-8 sm:mb-10 px-2 sm:px-0 space-text-shadow">
+        Product Strategist building zero-to-one consumer streaming engines, enterprise fintech systems, and Big-Tech retention frameworks with deep architectural rigor.
+      </p>
+
+      <!-- Proof Points -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 lg:gap-10 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-slate-300/85 space-text-shadow">
+        <span class="text-white font-semibold">Flagship Product Solutions</span>
+        <span class="text-white/25">/</span>
+        <span class="text-white font-semibold">Live Production Applications</span>
+        <span class="text-white/25">/</span>
+        <span class="text-white font-semibold">Systems Architecture & Strategy</span>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3-IN-1 STICKY IPHONE STAGE (TUNING ➔ FLUX ➔ ONEBANK)      -->
+    <!-- PURE SCROLL-DRIVEN PINNED PHONE + CSS GRID STACKING       -->
+    <!-- ========================================================= -->
+    <section id="streaming-stage" class="relative min-h-[300vh] border-y border-white/[0.08]">
+      
+      <div class="sticky top-0 h-screen flex flex-col justify-center items-center px-3.5 sm:px-6 max-w-6xl mx-auto w-full overflow-hidden">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-10 items-center w-full">
+          
+          <!-- EDITORIAL STORIES (CSS GRID STACK: AUTO-SIZES TO TALLEST STORY, ZERO OVERLAP EVER) -->
+          <div class="lg:col-span-8 grid items-center space-glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-6 lg:p-8 lg:min-h-[380px] text-center lg:text-left">
+            
+            <!-- STORY 1: TUNING MUSIC -->
+            <div id="story-tuning" class="col-start-1 row-start-1 flex flex-col justify-center transition-opacity duration-300">
+              <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-emerald-300 mb-1 sm:mb-2 font-semibold">
+                Social Audio Layer
+              </p>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-1 sm:mb-2">
+                Tuning Music
+              </h2>
+              <p class="text-xs sm:text-base lg:text-xl font-medium text-slate-300/85 mb-2 sm:mb-3 lg:mb-4">
+                "No keyboard. Just music." — Turning songs into conversational currency.
+              </p>
+
+              <div class="space-y-1.5 sm:space-y-2.5 lg:space-y-3.5 text-[11px] sm:text-xs lg:text-sm text-slate-300/85 leading-snug sm:leading-relaxed text-left">
+                <p>
+                  <strong class="text-white font-semibold">The Friction:</strong> Streaming music is emotionally resonant yet completely anti-social. Sharing a track link on WhatsApp dumps recipients into an external app, losing the exact 15-second lyric moment that sparked the feeling.
+                </p>
+                <p>
+                  <strong class="text-white font-semibold">The Innovation:</strong> Tuning turns song timestamps and lyrics into the messaging layer itself. Users share pinned lyric moments, react with contextual emojis, and chat without ever pausing playback.
+                </p>
+                <p>
+                  <strong class="text-white font-semibold">Product Rigor:</strong> Normalized relational SQL schema (<code class="text-emerald-300 bg-emerald-400/15 px-1 rounded font-mono text-[10px] sm:text-xs">Users</code>, <code class="text-emerald-300 bg-emerald-400/15 px-1 rounded font-mono text-[10px] sm:text-xs">Songs</code>, <code class="text-emerald-300 bg-emerald-400/15 px-1 rounded font-mono text-[10px] sm:text-xs">TuningLogs</code>) + freemium conversion model projecting Daily Active User lift and longer session lengths.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2.5 sm:mt-4">
+                <a href="https://ashokkumarone.github.io/Tuning-Music/" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-[10px] sm:text-xs font-semibold hover:bg-sky-50 transition-all inline-flex items-center gap-1 shadow-sm">
+                  <span>Open Live App</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+                <a href="https://github.com/ashokkumarone/Tuning-Music/blob/main/Tuning_Product_Requirements.md" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-full bg-white/[0.10] border border-white/20 text-white text-[10px] sm:text-xs font-mono font-semibold hover:bg-white/[0.18] transition-all inline-flex items-center gap-1">
+                  <span>PRD & SQL</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- STORY 2: FLUX -->
+            <div id="story-flux" class="col-start-1 row-start-1 opacity-0 pointer-events-none flex flex-col justify-center transition-opacity duration-300">
+              <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-sky-300 mb-1 sm:mb-2 font-semibold">
+                Consumer Streaming Engine
+              </p>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-1 sm:mb-2">
+                Flux
+              </h2>
+              <p class="text-xs sm:text-base lg:text-xl font-medium text-slate-300/85 mb-2 sm:mb-3 lg:mb-4">
+                Zero-latency Video ⇄ Audio switching with fair creator economics.
+              </p>
+
+              <div class="space-y-1.5 sm:space-y-2.5 lg:space-y-3.5 text-[11px] sm:text-xs lg:text-sm text-slate-300/85 leading-snug sm:leading-relaxed text-left">
+                <p>
+                  <strong class="text-white font-semibold">The Friction:</strong> Consumers juggle video (YouTube) and audio (Spotify/Podcasts) across siloed platforms. When commuting or multitasking with the screen off, video players force unnecessary screen rendering, wasting 74–95% mobile data (360p–720p vs audio-only) and draining battery.
+                </p>
+                <p>
+                  <strong class="text-white font-semibold">The Innovation:</strong> A unified playback engine that switches between video and background audio instantly without losing millisecond playback state.
+                </p>
+                <p>
+                  <strong class="text-white font-semibold">Algorithmic Monetization:</strong> Features the "Active Audience Framework" and depth-weighted Creator Fair Pay algorithm, replacing impression vanity metrics with watch-time depth to reward quality creators.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2.5 sm:mt-4">
+                <a href="https://ashokkumarone.github.io/Flux/" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-[10px] sm:text-xs font-semibold hover:bg-sky-50 transition-all inline-flex items-center gap-1 shadow-sm">
+                  <span>Open Live App</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+                <a href="https://github.com/ashokkumarone/Flux/blob/main/strategy/Flux_Product_Strategy_Case_Study.pdf" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-full bg-white/[0.10] border border-white/20 text-white text-[10px] sm:text-xs font-mono font-semibold hover:bg-white/[0.18] transition-all inline-flex items-center gap-1">
+                  <span>Case Study PDF</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- STORY 3: ONEBANK -->
+            <div id="story-onebank" class="col-start-1 row-start-1 opacity-0 pointer-events-none flex flex-col justify-center transition-opacity duration-300">
+              <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-indigo-300 mb-1 sm:mb-2 font-semibold">
+                Enterprise FinTech Flagship
+              </p>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-1 sm:mb-2">
+                OneBank
+              </h2>
+              <p class="text-xs sm:text-base lg:text-xl font-medium text-slate-300/85 mb-2 sm:mb-3 lg:mb-4">
+                Enterprise Core Banking Solution & Universal Request Tracker.
+              </p>
+
+              <div class="space-y-1.5 sm:space-y-2.5 lg:space-y-3.5 text-[11px] sm:text-xs lg:text-sm text-slate-300/85 leading-snug sm:leading-relaxed text-left">
+                <p>
+                  <strong class="text-white font-semibold">The Operational Problem:</strong> Retail branch banking operations suffer from severe fragmentation. Customer service requests get siloed across non-communicative legacy CBS terminals without unified end-to-end visibility.
+                </p>
+                <p>
+                  <strong class="text-white font-semibold">The Innovation:</strong> Replaces handover amnesia with an immutable branch-wide Request Tracker featuring real-time SLA aging clocks, instant cross-desk reassignment, and audit trails — designed to eliminate handover leakage toward near-zero.
+                </p>
+                <p>
+                  <strong class="text-white font-semibold">Architectural Rigor:</strong> Built with React 19, TypeScript, and Tailwind CSS. Features 7-step e-KYC digital onboarding, universal CBS account search across 7 tiers, and live FD/RD compounding calculations.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2.5 sm:mt-4">
+                <a href="https://ashokkumarone.github.io/OneBank/" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-1.5 rounded-full bg-white text-slate-950 text-[10px] sm:text-xs font-semibold hover:bg-sky-50 transition-all inline-flex items-center gap-1 shadow-sm">
+                  <span>Open Live App</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+                <a href="https://github.com/ashokkumarone/OneBank" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-full bg-white/[0.10] border border-white/20 text-white text-[10px] sm:text-xs font-mono font-semibold hover:bg-white/[0.18] transition-all inline-flex items-center gap-1">
+                  <span>GitHub & Specs</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE: SLEEK IPHONE FLOATING IN ORBIT -->
+          <div class="lg:col-span-4 flex justify-center items-center">
+            <div class="iphone-case">
+              <div class="phone-screen-container relative w-full h-full overflow-hidden bg-black flex flex-col">
+                
+                <!-- AUTHENTIC iOS STATUS BAR -->
+                <div class="h-[25px] w-full flex items-center justify-between px-3 bg-black z-40 select-none shrink-0 border-b border-white/[0.04]">
+                  <span class="text-[9.5px] font-semibold text-white tracking-tight">9:41</span>
+                  <div class="w-[50px] h-[12px] bg-[#0d0d0f] rounded-full border border-white/[0.08] shadow-inner"></div>
+                  <div class="flex items-center gap-1.5">
+                    <svg class="w-3 h-2.5 fill-white" viewBox="0 0 17 12">
+                      <rect x="0" y="9" width="2.5" height="3" rx="0.5"/>
+                      <rect x="4" y="6.5" width="2.5" height="5.5" rx="0.5"/>
+                      <rect x="8" y="3.5" width="2.5" height="8.5" rx="0.5"/>
+                      <rect x="12" y="0.5" width="2.5" height="11.5" rx="0.5"/>
+                    </svg>
+                    <svg class="w-3 h-2.5 fill-white" viewBox="0 0 16 12">
+                      <path d="M8 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3.5-3.2a5 5 0 0 1 7 0 .8.8 0 0 1-1.1 1.1 3.5 3.5 0 0 0-4.8 0 .8.8 0 0 1-1.1-1.1zm-3.2-3.2a9.5 9.5 0 0 1 13.4 0 .8.8 0 0 1-1.1 1.1 8 8 0 0 0-11.2 0 .8.8 0 0 1-1.1-1.1z"/>
+                    </svg>
+                    <div class="w-4 h-2 border border-white/80 rounded-[3px] p-[0.8px] flex items-center relative">
+                      <div class="w-full h-full bg-white rounded-[1.5px]"></div>
+                      <div class="w-[1.5px] h-1 bg-white/80 absolute -right-[2.5px] top-[2px] rounded-r-[0.5px]"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LIVE APP VIEWPORT -->
+                <div class="relative flex-1 w-full overflow-hidden bg-black">
+                  <iframe id="iframe-tuning" src="https://ashokkumarone.github.io/Tuning-Music/index.html" class="phone-live-iframe" style="opacity: 1; z-index: 20;" title="Tuning Music Live App" loading="eager"></iframe>
+                  <iframe id="iframe-flux" src="https://ashokkumarone.github.io/Flux/index.html" class="phone-live-iframe" style="opacity: 0; z-index: 10;" title="Flux Streaming Live App" loading="eager"></iframe>
+                  <iframe id="iframe-onebank" src="https://ashokkumarone.github.io/OneBank/index.html" class="phone-live-iframe" style="opacity: 0; z-index: 10;" title="OneBank Enterprise FinTech Live App" loading="eager"></iframe>
+                </div>
+
+                <!-- iOS HOME BAR -->
+                <div class="h-[15px] w-full flex items-center justify-center bg-black z-40 select-none shrink-0 border-t border-white/[0.04]">
+                  <div class="w-14 h-[3.5px] bg-white/70 rounded-full"></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION: GOOGLE PRODUCT STRATEGY (4-COLOR G IN SPACE)     -->
+    <!-- ========================================================= -->
+    <section id="google-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden">
+      
+      <!-- Google Logo Centered in Background (Official 4 Colors Glowing Over Deep Space) -->
+      <div id="google-bg-container" class="absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
+        <svg class="google-watermark-space w-[300px] h-[300px] sm:w-[460px] sm:h-[460px] md:w-[540px] md:h-[540px] opacity-[0.26] select-none" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 w-full">
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-2.5 sm:mb-3 space-text-shadow">
+            Google Product Strategy
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-xl mx-auto px-2 sm:px-0 space-text-shadow">
+            4 Comprehensive PRDs injecting micro-social retention loops into high-volume Google utilities with interactive Shorts UX.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6 sm:mb-8">
+          
+          <div class="space-glass-card rounded-2xl border-t-2 border-t-[#4285F4] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-base font-bold text-white">GPay Gifting</h3>
+                <span class="w-2 h-2 rounded-full bg-[#4285F4] shadow-[0_0_8px_#4285F4]"></span>
+              </div>
+              <p class="text-xs text-slate-300/80 leading-relaxed">
+                Transforms transactional UPI payments into conversational, gamified gifting envelopes with merchant-sponsored cashback surprises.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.10] text-[10px] font-mono text-blue-300 font-semibold">
+              P2P Retention & Monetization
+            </div>
+          </div>
+
+          <div class="space-glass-card rounded-2xl border-t-2 border-t-[#34A853] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-base font-bold text-white">Search Campus Guild</h3>
+                <span class="w-2 h-2 rounded-full bg-[#34A853] shadow-[0_0_8px_#34A853]"></span>
+              </div>
+              <p class="text-xs text-slate-300/80 leading-relaxed">
+                Hyper-local, verified university micro-communities embedded directly in Google Search results to capture student discussions.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.10] text-[10px] font-mono text-emerald-300 font-semibold">
+              Hyper-Local Community
+            </div>
+          </div>
+
+          <div class="space-glass-card rounded-2xl border-t-2 border-t-[#EA4335] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-base font-bold text-white">Shorts Smart Bar</h3>
+                <span class="w-2 h-2 rounded-full bg-[#EA4335] shadow-[0_0_8px_#EA4335]"></span>
+              </div>
+              <p class="text-xs text-slate-300/80 leading-relaxed">
+                Contextual audio scrubbers and timestamp-anchored comment threads to solve the completion drop-off in 60s shorts.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.10] text-[10px] font-mono text-rose-300 font-semibold">
+              Interactive UX Flow
+            </div>
+          </div>
+
+          <div class="space-glass-card rounded-2xl border-t-2 border-t-[#FBBC05] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-base font-bold text-white">Meet Couple Pack</h3>
+                <span class="w-2 h-2 rounded-full bg-[#FBBC05] shadow-[0_0_8px_#FBBC05]"></span>
+              </div>
+              <p class="text-xs text-slate-300/80 leading-relaxed">
+                Low-latency shared media canvas and synchronized watch parties tailored for long-distance relationships.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/[0.10] text-[10px] font-mono text-amber-300 font-semibold">
+              Synchronous Co-Viewing
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="https://ashokkumarone.github.io/Google-Product-Strategy-Cases/index.html" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-xs uppercase tracking-wider hover:bg-sky-50 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 shadow-lg">
+            <span>Explore Google Cases Portal</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://github.com/ashokkumarone/Google-Product-Strategy-Cases" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-2.5 rounded-full bg-white/[0.10] backdrop-blur-md border border-white/20 text-white font-semibold text-xs font-mono hover:bg-white/[0.18] transition-all flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>GitHub Repository</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION: OTT INDIA DISRUPTION (MOONLIGHT PANEL IN ORBIT)  -->
+    <!-- ========================================================= -->
+    <section id="ott-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative border-t border-white/[0.08]">
+      
+      <div class="relative rounded-3xl bg-white/[0.92] backdrop-blur-xl border border-white/60 shadow-[0_32px_90px_-18px_rgba(0,0,0,0.75)] p-5 sm:p-8 lg:p-10 overflow-hidden w-full max-w-5xl mx-auto">
+        
+        <div id="ott-bg-container" class="ott-collage-mask absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-end sm:items-center justify-center">
+          <img src="assets/ott_background.jpg" alt="OTT India Streaming Platforms Landscape"
+               class="w-full max-w-4xl h-auto object-contain opacity-[0.16] mix-blend-multiply select-none translate-y-10 sm:translate-y-14" />
+        </div>
+
+        <div class="relative z-10 w-full">
+          <div class="text-center max-w-3xl mx-auto mb-6">
+            <p class="text-xs font-mono uppercase tracking-[0.25em] text-red-600 font-semibold mb-2">
+              Media Economics & Anti-Piracy Framework
+            </p>
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight apple-headline-dark mb-3">
+              OTT India Disruption Strategy
+            </h2>
+            <p class="text-xs sm:text-sm text-[#3d3d45] font-medium leading-relaxed max-w-2xl mx-auto">
+              Overcoming India's 24% Paid-Conversion Ceiling & ₹8,700 Cr Piracy Leakage via a 12-Pillar Operational Framework.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 max-w-3xl mx-auto">
+            <div class="p-3 rounded-xl bg-white/85 backdrop-blur-sm border border-black/[0.07] text-center shadow-xs">
+              <div class="text-xl sm:text-2xl font-black text-apple-black">600M+</div>
+              <div class="text-[10px] font-mono text-[#6e6e73] uppercase tracking-wider mt-0.5">Addressable Users</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/85 backdrop-blur-sm border border-black/[0.07] text-center shadow-xs">
+              <div class="text-xl sm:text-2xl font-black text-red-600">₹8,700 Cr</div>
+              <div class="text-[10px] font-mono text-[#6e6e73] uppercase tracking-wider mt-0.5">Piracy Leak</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/85 backdrop-blur-sm border border-black/[0.07] text-center shadow-xs">
+              <div class="text-xl sm:text-2xl font-black text-apple-black">24%</div>
+              <div class="text-[10px] font-mono text-[#6e6e73] uppercase tracking-wider mt-0.5">Paid Conversion</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/85 backdrop-blur-sm border border-black/[0.07] text-center shadow-xs">
+              <div class="text-xl sm:text-2xl font-black text-blue-600">16%</div>
+              <div class="text-[10px] font-mono text-[#6e6e73] uppercase tracking-wider mt-0.5">Revenue CAGR</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+            <div class="p-4 rounded-xl bg-white/88 backdrop-blur-sm border border-black/[0.07] shadow-sm flex flex-col justify-between">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-600 mb-2.5 font-mono">Habit & Release</h4>
+              <div class="space-y-1.5">
+                <div class="mindmap-pillar"><i data-lucide="calendar" class="w-3.5 h-3.5 text-red-500"></i><span>Daily Episode Release</span></div>
+                <div class="mindmap-pillar"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-500"></i><span>Festival Season Window</span></div>
+                <div class="mindmap-pillar"><i data-lucide="film" class="w-3.5 h-3.5 text-red-500"></i><span>Theatre Hijack Strategy</span></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/88 backdrop-blur-sm border border-black/[0.07] shadow-sm flex flex-col justify-between">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-2.5 font-mono">Localization</h4>
+              <div class="space-y-1.5">
+                <div class="mindmap-pillar"><i data-lucide="languages" class="w-3.5 h-3.5 text-blue-500"></i><span>In-House Polyglot AI</span></div>
+                <div class="mindmap-pillar"><i data-lucide="clapperboard" class="w-3.5 h-3.5 text-blue-500"></i><span>Platform-as-Producer</span></div>
+                <div class="mindmap-pillar"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-500"></i><span>Regional Dubbed Rotation</span></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/88 backdrop-blur-sm border border-black/[0.07] shadow-sm flex flex-col justify-between">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-600 mb-2.5 font-mono">IP Defense</h4>
+              <div class="space-y-1.5">
+                <div class="mindmap-pillar"><i data-lucide="shield-alert" class="w-3.5 h-3.5 text-red-500"></i><span>Copyright AI Shield</span></div>
+                <div class="mindmap-pillar"><i data-lucide="eye" class="w-3.5 h-3.5 text-red-500"></i><span>Taste-Before-Subscribe</span></div>
+                <div class="mindmap-pillar"><i data-lucide="award" class="w-3.5 h-3.5 text-red-500"></i><span>Hero Regional Promos</span></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/88 backdrop-blur-sm border border-black/[0.07] shadow-sm flex flex-col justify-between">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-2.5 font-mono">Sachet Pricing</h4>
+              <div class="space-y-1.5">
+                <div class="mindmap-pillar"><i data-lucide="tag" class="w-3.5 h-3.5 text-emerald-600"></i><span>India-Only ₹49 Micro-Tier</span></div>
+                <div class="mindmap-pillar"><i data-lucide="users" class="w-3.5 h-3.5 text-emerald-600"></i><span>Couple Pack ₹499</span></div>
+                <div class="mindmap-pillar"><i data-lucide="package" class="w-3.5 h-3.5 text-emerald-600"></i><span>Emerging Brand Bundles</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="https://ashokkumarone.github.io/OTT-India-Disruption-Strategy/index.html" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-2.5 rounded-full bg-apple-black text-white font-semibold text-xs uppercase tracking-wider hover:opacity-90 transition-all flex items-center gap-2 shadow-sm">
+              <span>Open Strategy Portal</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://github.com/ashokkumarone/OTT-India-Disruption-Strategy" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-2.5 rounded-full bg-black/[0.06] border border-black/15 text-apple-black font-semibold text-xs font-mono hover:bg-black/[0.11] transition-all flex items-center gap-2">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>GitHub Repository</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LAST PAGE: ABOUT + CERTIFICATIONS + RISING EARTH HORIZON  -->
+    <!-- FULL-WIDTH SECTION SO EARTH CURVE SPANS EDGE-TO-EDGE      -->
+    <!-- ========================================================= -->
+    <section id="about" class="relative w-full overflow-hidden border-t border-white/[0.08] pt-12 sm:pt-14 pb-6 lg:min-h-screen flex flex-col justify-between">
+      
+      <!-- Rising Earth Horizon Layer (Edge-to-Edge Curved Top Portion of Earth at Bottom) -->
+      <div class="earth-horizon-wrap" aria-hidden="true">
+        <div class="earth-atmosphere-glow"></div>
+        <img id="earth-horizon-img" src="assets/earth-horizon.jpg" alt="" class="earth-horizon-img" />
+        <div class="earth-footer-scrim"></div>
+      </div>
+
+      <!-- Foreground Content Container -->
+      <div class="relative z-10 max-w-5xl mx-auto w-full px-4 sm:px-6 my-auto">
+        
+        <div class="text-center max-w-3xl mx-auto mb-5">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-2">
+            <span class="space-headline">Strategist by instinct</span><br />
+            <span class="text-white space-text-shadow">Builder by discipline</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-xl mx-auto space-text-shadow">
+            Bridging user empathy, systems architecture, and platform economics to take products from zero to one.
+          </p>
+        </div>
+
+        <!-- Unified 1-Card Profile: About & Certifications -->
+        <div class="space-glass-panel rounded-3xl p-5 sm:p-6 mb-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column: About -->
+            <div class="lg:col-span-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-white/[0.12]">
+                  <i data-lucide="user" class="w-4 h-4 text-sky-300"></i>
+                  <h3 class="text-xs font-mono uppercase tracking-widest text-white font-bold">
+                    <span>About</span>
+                  </h3>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+                  <p>
+                    Graduated with a <strong class="text-white font-semibold">B.E. in Computer Science</strong> and shaped by retail banking experience at <strong class="text-white font-semibold">DBS Bank India</strong>, I approach product strategy from ground-floor operational truth and robust systems engineering.
+                  </p>
+                  <p>
+                    At DBS, working across customer onboarding, KYC lifecycles, and branch operations demonstrated how friction impacts conversion. I combine systems architecture with quantitative PRDs to validate hypotheses and build scalable zero-to-one solutions.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Certifications -->
+            <div class="lg:col-span-6 lg:border-l lg:border-white/[0.12] lg:pl-6 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/[0.12]">
+              <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-white/[0.12]">
+                <i data-lucide="award" class="w-4 h-4 text-sky-300"></i>
+                <h3 class="text-xs font-mono uppercase tracking-widest text-white font-bold">
+                  <span>Certifications</span>
+                </h3>
+              </div>
+
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-blue-500/20 border border-blue-400/30 text-blue-200 font-bold font-mono text-[9px] uppercase tracking-wider">PMI</span>
+                    <span class="text-[11px] font-bold text-white">Project Management Institute</span>
+                  </div>
+                  <ul class="space-y-0.5 text-[11px] text-slate-300/85 pl-2.5 border-l-2 border-blue-400/45">
+                    <li class="flex items-start gap-1.5"><span class="text-blue-300 font-bold">·</span><span>The AI-Native Product Manager's Toolkit</span></li>
+                    <li class="flex items-start gap-1.5"><span class="text-blue-300 font-bold">·</span><span>Becoming an AI-First Product Leader</span></li>
+                    <li class="flex items-start gap-1.5"><span class="text-blue-300 font-bold">·</span><span>Technology for Product Managers</span></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-bold font-mono text-[9px] uppercase tracking-wider">IIBA</span>
+                    <span class="text-[11px] font-bold text-white">International Institute of Business Analysis (IIBA®)</span>
+                  </div>
+                  <ul class="text-[11px] text-slate-300/85 pl-2.5 border-l-2 border-emerald-400/45">
+                    <li class="flex items-start gap-1.5"><span class="text-emerald-300 font-bold">·</span><span>Becoming a Product Manager: A Complete Guide</span></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/30 text-sky-200 font-bold font-mono text-[9px] uppercase tracking-wider">LinkedIn</span>
+                    <span class="text-[11px] font-bold text-white">LinkedIn Learning</span>
+                  </div>
+                  <ul class="text-[11px] text-slate-300/85 pl-2.5 border-l-2 border-sky-400/45">
+                    <li class="flex items-start gap-1.5"><span class="text-sky-300 font-bold">·</span><span>Transitioning to Product Management</span></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-violet-500/25 border border-violet-300/35 text-violet-200 font-bold font-mono text-[9px] uppercase tracking-wider">IBM</span>
+                    <span class="text-[11px] font-bold text-white">IBM (Coursera)</span>
+                  </div>
+                  <ul class="text-[11px] text-slate-300/85 pl-2.5 border-l-2 border-violet-400/50">
+                    <li class="flex items-start gap-1.5"><span class="text-violet-300 font-bold">·</span><span>Excel Basics for Data Analysis</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Balanced Contact Action Buttons (Clean single row on desktop, balanced 1+2 on narrow mobile) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mb-20 sm:mb-24 lg:mb-28">
+          <a href="mailto:ashokkumarone@outlook.com"
+             class="px-5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-xs uppercase tracking-wider hover:bg-sky-50 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 shadow-lg"
+             title="Email: ashokkumarone@outlook.com">
+            <svg class="w-3.5 h-3.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Get in Touch</span>
+          </a>
+
+          <div class="flex items-center justify-center gap-2.5 sm:gap-3">
+            <a href="https://linkedin.com/in/ashokkumarone" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2.5 rounded-full bg-[#070d20]/65 backdrop-blur-md border border-white/25 text-white font-semibold text-xs font-mono hover:bg-white/[0.18] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://github.com/ashokkumarone" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2.5 rounded-full bg-[#070d20]/65 backdrop-blur-md border border-white/25 text-white font-semibold text-xs font-mono hover:bg-white/[0.18] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer floating cleanly above Earth's glowing horizon -->
+      <footer class="relative z-10 max-w-5xl mx-auto w-full px-4 sm:px-6 pt-3 pb-1 text-center border-t border-white/[0.18]">
+        <p class="text-[11px] font-mono text-white/90 space-text-shadow">
+          © 2026 Ashokkumar S · Built with intention · Earth imagery: NASA ISS
+        </p>
+      </footer>
+
+    </section>
 
   </main>
 
   <!-- ========================================================= -->
-  <!-- APPLE STICKY SCROLL JAVASCRIPT (ZERO BLINK 3-APP CROSSFADE) -->
+  <!-- SPACE STARFIELD + EARTH PARALLAX + STICKY PHONE JS        -->
   <!-- ========================================================= -->
   <script>
-    // Initialize Lucide Icons
     lucide.createIcons();
 
-    // Scroll Progress Hairline
-    const progressBar = document.getElementById('scroll-progress-bar');
-    function updateScrollProgress() {
-      if (!progressBar) return;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(Math.max((window.scrollY / docHeight) * 100, 0), 100) : 0;
-      progressBar.style.width = pct + '%';
-    }
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    updateScrollProgress();
-
-    // Live Ambient Constellation Canvas (Systems-Architecture Aesthetic, 60 FPS GPU-light)
-    (function initLiveCanvas() {
-      const canvas = document.getElementById('live-network-canvas');
-      const cursorGlow = document.getElementById('cursor-glow');
+    // Live Deep-Space Starfield + Subtle Parallax + Shooting Stars
+    (function initSpaceCanvas() {
+      const canvas = document.getElementById('space-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isMobile = window.innerWidth < 768;
 
-      const palette = [
-        'rgba(0, 113, 227, 0.42)',
-        'rgba(139, 92, 246, 0.40)',
-        'rgba(16, 185, 129, 0.36)',
-        'rgba(236, 72, 153, 0.32)'
-      ];
-
       let width = 0, height = 0, dpr = 1;
-      const nodeCount = isMobile ? 28 : 58;
-      const linkDist = isMobile ? 115 : 155;
-      const pointer = { x: -9999, y: -9999, active: false };
-      let nodes = [];
-      let rafId = null;
+      const starCount = isMobile ? 95 : 190;
+      const starColors = ['#ffffff', '#dbeafe', '#e0e7ff', '#fef3c7', '#bae6fd'];
+      let stars = [];
+      let meteor = null;
+      let nextMeteorAt = performance.now() + 2600;
+      let scrollOffset = window.scrollY || 0;
       let running = true;
+      let rafId = null;
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1094,92 +940,98 @@
       }
 
       function seed() {
-        nodes = Array.from({ length: nodeCount }, (_, i) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.42,
-          vy: (Math.random() - 0.5) * 0.42,
-          r: 1.8 + Math.random() * 2.2,
-          color: palette[i % palette.length]
-        }));
+        stars = Array.from({ length: starCount }, () => {
+          const depth = 0.25 + Math.random() * 0.85; // 3 parallax speeds
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: (0.45 + Math.random() * 1.45) * depth,
+            baseAlpha: 0.28 + Math.random() * 0.65,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.0009 + Math.random() * 0.0022,
+            driftY: 0.015 + Math.random() * 0.045,
+            parallax: depth * 0.09,
+            color: starColors[Math.floor(Math.random() * starColors.length)]
+          };
+        });
       }
 
-      function drawFrame() {
+      function spawnMeteor(now) {
+        meteor = {
+          x: Math.random() * width * 0.8 + width * 0.1,
+          y: Math.random() * height * 0.32,
+          vx: -(6 + Math.random() * 4),
+          vy: 3.2 + Math.random() * 2.2,
+          life: 1.0,
+          len: 95 + Math.random() * 65
+        };
+        nextMeteorAt = now + 5200 + Math.random() * 4800;
+      }
+
+      function draw(now) {
         ctx.clearRect(0, 0, width, height);
 
-        for (let i = 0; i < nodes.length; i++) {
-          const a = nodes[i];
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
           if (!reduced) {
-            a.x += a.vx;
-            a.y += a.vy;
-            if (a.x < -10) a.x = width + 10;
-            if (a.x > width + 10) a.x = -10;
-            if (a.y < -10) a.y = height + 10;
-            if (a.y > height + 10) a.y = -10;
-          }
-
-          // Connect nearby nodes
-          for (let j = i + 1; j < nodes.length; j++) {
-            const b = nodes[j];
-            const dx = a.x - b.x;
-            const dy = a.y - b.y;
-            const d = Math.hypot(dx, dy);
-            if (d < linkDist) {
-              const alpha = (1 - d / linkDist) * 0.17;
-              ctx.strokeStyle = 'rgba(99, 102, 241, ' + alpha.toFixed(3) + ')';
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
+            s.y -= s.driftY;
+            if (s.y < -4) {
+              s.y = height + 4;
+              s.x = Math.random() * width;
             }
           }
+          const twinkle = reduced ? 1 : (0.62 + 0.38 * Math.sin(now * s.speed + s.phase));
+          const py = ((s.y - scrollOffset * s.parallax) % height + height) % height;
 
-          // Subtle cursor connection on desktop
-          if (pointer.active && !reduced) {
-            const dx = a.x - pointer.x;
-            const dy = a.y - pointer.y;
-            const d = Math.hypot(dx, dy);
-            if (d < 175) {
-              const alpha = (1 - d / 175) * 0.28;
-              ctx.strokeStyle = 'rgba(0, 113, 227, ' + alpha.toFixed(3) + ')';
-              ctx.lineWidth = 1.1;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(pointer.x, pointer.y);
-              ctx.stroke();
-            }
-          }
-
-          // Draw node
+          ctx.globalAlpha = s.baseAlpha * twinkle;
+          ctx.fillStyle = s.color;
           ctx.beginPath();
-          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-          ctx.fillStyle = a.color;
+          ctx.arc(s.x, py, s.r, 0, Math.PI * 2);
           ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Delicate occasional shooting star
+        if (!reduced) {
+          if (!meteor && now >= nextMeteorAt) {
+            spawnMeteor(now);
+          }
+          if (meteor) {
+            meteor.x += meteor.vx;
+            meteor.y += meteor.vy;
+            meteor.life -= 0.018;
+            if (meteor.life <= 0) {
+              meteor = null;
+            } else {
+              const tailX = meteor.x - meteor.vx * (meteor.len / 8);
+              const tailY = meteor.y - meteor.vy * (meteor.len / 8);
+              const grad = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
+              grad.addColorStop(0, 'rgba(255,255,255,' + (meteor.life * 0.9).toFixed(3) + ')');
+              grad.addColorStop(0.35, 'rgba(186,230,253,' + (meteor.life * 0.45).toFixed(3) + ')');
+              grad.addColorStop(1, 'rgba(56,189,248,0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(meteor.x, meteor.y);
+              ctx.lineTo(tailX, tailY);
+              ctx.stroke();
+            }
+          }
         }
 
         if (!reduced && running) {
-          rafId = requestAnimationFrame(drawFrame);
+          rafId = requestAnimationFrame(draw);
         }
       }
 
       window.addEventListener('resize', () => {
         resize();
-        if (reduced) drawFrame();
+        seed();
+        if (reduced) draw(performance.now());
       }, { passive: true });
 
-      window.addEventListener('mousemove', (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.active = true;
-        if (cursorGlow) {
-          cursorGlow.style.left = e.clientX + 'px';
-          cursorGlow.style.top = e.clientY + 'px';
-        }
-      }, { passive: true });
-
-      window.addEventListener('mouseleave', () => {
-        pointer.active = false;
+      window.addEventListener('scroll', () => {
+        scrollOffset = window.scrollY || 0;
       }, { passive: true });
 
       document.addEventListener('visibilitychange', () => {
@@ -1188,15 +1040,37 @@
           if (rafId) cancelAnimationFrame(rafId);
         } else if (!reduced) {
           running = true;
-          rafId = requestAnimationFrame(drawFrame);
+          rafId = requestAnimationFrame(draw);
         }
       });
 
       resize();
       seed();
-      drawFrame();
+      draw(performance.now());
     })();
 
+    // Scroll Progress Hairline + Gentle Earth Horizon Parallax Rise on Last Page
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const aboutSection = document.getElementById('about');
+    const earthImg = document.getElementById('earth-horizon-img');
+
+    function updateScrollEffects() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar) {
+        const pct = docHeight > 0 ? Math.min(Math.max((window.scrollY / docHeight) * 100, 0), 100) : 0;
+        progressBar.style.width = pct + '%';
+      }
+      if (aboutSection && earthImg) {
+        const rect = aboutSection.getBoundingClientRect();
+        const viewH = window.innerHeight;
+        // 0 when about just enters bottom, 1 when fully visible
+        const ratio = Math.min(Math.max((viewH - rect.top) / viewH, 0), 1);
+        const lift = (1 - ratio) * 44; // rises smoothly up to 0px as you arrive at bottom
+        earthImg.style.setProperty('--earth-lift', lift.toFixed(1) + 'px');
+      }
+    }
+    window.addEventListener('scroll', updateScrollEffects, { passive: true });
+    updateScrollEffects();
 
     // Scroll-driven 3-App iFrame Screen Crossfade (Tuning Music -> Flux -> OneBank)
     const stage = document.getElementById('streaming-stage');
@@ -1240,14 +1114,12 @@
       });
     }
 
-    // Scroll-driven pinned phone crossfade on ALL devices (Mobile + Desktop)
     window.addEventListener('scroll', () => {
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
       const stageHeight = stage.offsetHeight - window.innerHeight;
       if (stageHeight <= 0) return;
-      
-      // Progress through the sticky stage (0.0 to 1.0)
+
       const progress = Math.min(Math.max(-rect.top / stageHeight, 0), 1);
 
       if (progress < 0.33) {
@@ -1260,7 +1132,5 @@
     }, { passive: true });
   </script>
 
-
-  
 </body>
 </html>
