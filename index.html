@@ -27,7 +27,7 @@
               card: '#f5f5f7',
               border: 'rgba(0, 0, 0, 0.08)',
               black: '#1d1d1f',
-              gray: '#86868b',
+              gray: '#5c5c66',
               blue: '#0071e3',
               red: '#e50914',
               green: '#34c759'
@@ -48,12 +48,161 @@
   <style>
     html {
       scroll-behavior: smooth;
+      background-color: #f3f6fd;
     }
     body {
-      background-color: #ffffff;
+      background: linear-gradient(135deg, #f2f6ff 0%, #f8f3ff 48%, #eff8fc 100%);
       color: #1d1d1f;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: clip; /* Modern CSS: clips horizontal spill without creating a scroll container, keeping position: sticky 100% functional */
+    }
+
+    /* ========================================================= */
+    /* LIVE ANIMATED BACKGROUND: AURORA MESH + DOTS + CANVAS     */
+    /* ========================================================= */
+    .live-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(0, 113, 227, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 88% 22%, rgba(139, 92, 246, 0.15) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 92%, rgba(16, 185, 129, 0.12) 0%, transparent 55%),
+        linear-gradient(145deg, #f2f6ff 0%, #f7f3ff 50%, #eef8fc 100%);
+    }
+
+    .live-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(30, 41, 59, 0.085) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.12) 100%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.12) 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(78px);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .aurora-orb-1 {
+      width: 52vw;
+      height: 52vw;
+      min-width: 340px;
+      min-height: 340px;
+      max-width: 720px;
+      max-height: 720px;
+      top: -14%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(0, 113, 227, 0.34) 0%, rgba(56, 189, 248, 0.18) 52%, transparent 75%);
+      animation: auroraDrift1 16s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-2 {
+      width: 48vw;
+      height: 48vw;
+      min-width: 320px;
+      min-height: 320px;
+      max-width: 680px;
+      max-height: 680px;
+      top: 4%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.32) 0%, rgba(192, 132, 252, 0.18) 50%, transparent 75%);
+      animation: auroraDrift2 19s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-3 {
+      width: 44vw;
+      height: 44vw;
+      min-width: 300px;
+      min-height: 300px;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -14%;
+      left: 8%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(52, 211, 153, 0.14) 55%, transparent 76%);
+      animation: auroraDrift3 21s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-4 {
+      width: 40vw;
+      height: 40vw;
+      min-width: 280px;
+      min-height: 280px;
+      max-width: 560px;
+      max-height: 560px;
+      bottom: 6%;
+      right: 6%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.25) 0%, rgba(251, 146, 60, 0.12) 52%, transparent 75%);
+      animation: auroraDrift4 17s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(18vw, 14vh, 0) scale(1.12); }
+      100% { transform: translate3d(30vw, 4vh, 0) scale(0.96); }
+    }
+    @keyframes auroraDrift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-16vw, 22vh, 0) scale(1.14); }
+      100% { transform: translate3d(-28vw, 10vh, 0) scale(0.94); }
+    }
+    @keyframes auroraDrift3 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(16vw, -14vh, 0) scale(1.10); }
+      100% { transform: translate3d(28vw, -6vh, 0) scale(1.02); }
+    }
+    @keyframes auroraDrift4 {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+      50%  { transform: translate3d(-18vw, -16vh, 0) scale(1.15); }
+      100% { transform: translate3d(-6vw, -28vh, 0) scale(1.0); }
+    }
+
+    /* Subtle Cursor Ambient Glow on Desktop */
+    #cursor-glow {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(0, 113, 227, 0.14) 0%, rgba(139, 92, 246, 0.08) 42%, transparent 72%);
+      transform: translate3d(-50%, -50%, 0);
+      left: 50%;
+      top: 40%;
+      opacity: 0.7;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    #live-network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb { animation: none; }
+    }
+
+    /* Smooth Frosted Pearl Glass Surfaces over Live Background */
+    .glass-pearl {
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px -20px rgba(30, 41, 59, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    /* OTT Collage Smooth Top Fade Mask (zero solid white box over live aurora!) */
+    .ott-collage-mask {
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.85) 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 16%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.85) 85%, transparent 100%);
     }
 
     /* Headline Gradient */
@@ -65,8 +214,8 @@
 
     /* Compact Apple iPhone Frame with Inner Bezel (Adaptive across Mobile & Desktop) */
     .iphone-case {
-      width: 174px;
-      height: 356px;
+      width: 168px;
+      height: 344px;
       background: #111113;
       border-radius: 32px;
       border: 3px solid #38383a;
@@ -142,7 +291,7 @@
       position: absolute;
       top: 0;
       left: 0;
-      transform: scale(0.440);
+      transform: scale(0.425);
       transform-origin: top left;
       transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       background: #000000;
@@ -160,15 +309,18 @@
 
     /* Frameless Apple Cards on White */
     .apple-card-light {
-      background: #fbfbfd;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 20px;
+      box-shadow: 0 16px 40px -18px rgba(30, 41, 59, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .apple-card-light:hover {
-      background: #f5f5f7;
+      background: rgba(255, 255, 255, 0.80);
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 20px 44px -16px rgba(30, 41, 59, 0.16), 0 1px 0 rgba(255, 255, 255, 1) inset;
     }
 
     /* Razor-Sharp Geometric Google Watermark (Architectural Vector, Zero Blur) */
@@ -206,8 +358,8 @@
 
     /* Mind-map Pillar Compact Pill */
     .mindmap-pillar {
-      background: #fbfbfd;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.07);
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 11px;
@@ -227,13 +379,29 @@
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #ffffff; }
+    ::-webkit-scrollbar-track { background: #f3f6fd; }
     ::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #86868b; }
   </style>
 </head>
 
 <body class="selection:bg-apple-blue selection:text-white">
+
+  <!-- Subtle Live Scroll Progress Hairline -->
+  <div id="scroll-progress-bar" class="fixed top-0 left-0 h-[2.5px] z-50 w-0 bg-gradient-to-r from-[#0071e3] via-[#8b5cf6] to-[#ec4899] pointer-events-none"></div>
+
+  <!-- Fixed Full-Page Live Animated Background (Aurora Mesh + Dot Grid + Particle Network) -->
+  <div class="live-bg-layer" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+    <div class="aurora-orb aurora-orb-4"></div>
+    <div class="live-dot-grid"></div>
+    <div id="cursor-glow"></div>
+    <canvas id="live-network-canvas"></canvas>
+  </div>
+
+  <main class="relative z-10">
 
   <!-- ========================================================= -->
   <!-- HERO (RESPONSIVE, DEVICE-ADAPTIVE, NO PERIOD DOTS) -->
@@ -292,7 +460,7 @@
   <!-- 3-IN-1 STICKY IPHONE STAGE (TUNING ➔ FLUX ➔ ONEBANK) -->
   <!-- SCROLL-DRIVEN PINNED PHONE EXPERIENCE ON ALL DEVICES -->
   <!-- ========================================================= -->
-  <section id="streaming-stage" class="relative min-h-[300vh] bg-apple-canvas border-y border-black/[0.06]">
+  <section id="streaming-stage" class="relative min-h-[300vh] border-y border-slate-900/[0.06]">
     
     <!-- Sticky Viewport Stage (Pinned Phone & Crossfading Content on Scroll) -->
     <div class="sticky top-0 h-screen flex flex-col justify-center items-center px-4 sm:px-6 max-w-6xl mx-auto w-full overflow-hidden">
@@ -300,7 +468,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center w-full">
         
         <!-- EDITORIAL STORIES (CSS GRID STACK: AUTO-SIZES TO TALLEST STORY, ZERO OVERLAP EVER) -->
-        <div class="lg:col-span-8 grid items-center pr-0 lg:pr-10 lg:min-h-[380px] text-center lg:text-left">
+        <div class="lg:col-span-8 grid items-center glass-pearl rounded-2xl sm:rounded-3xl p-3 sm:p-6 lg:p-8 lg:min-h-[380px] text-center lg:text-left">
           
           <!-- STORY 1: TUNING MUSIC -->
           <div id="story-tuning" class="col-start-1 row-start-1 flex flex-col justify-center transition-opacity duration-300">
@@ -482,11 +650,11 @@
   <!-- ========================================================= -->
   <!-- SECTION: GOOGLE PRODUCT STRATEGY (SLIDE-FIT VIEWPORT, CRISP GOOGLE IDENTITY) -->
   <!-- ========================================================= -->
-  <section id="google-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden bg-white border-t border-black/[0.06]">
+  <section id="google-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden border-t border-slate-900/[0.06]">
     
     <!-- User Requested: Google Logo Centered in Background (Just like OTT page background) -->
     <div id="google-bg-container" class="absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
-      <svg class="w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] md:w-[560px] md:h-[560px] opacity-[0.18] mix-blend-multiply select-none" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] md:w-[560px] md:h-[560px] opacity-[0.20] select-none" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
         <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
         <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
@@ -508,7 +676,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6 sm:mb-8">
         
         <!-- Case 1: GPay Gifting (Google Blue) -->
-        <div class="rounded-2xl bg-white/85 backdrop-blur-md border border-black/[0.08] shadow-sm border-t-2 border-t-[#4285F4] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#4285F4] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <h3 class="text-base font-bold text-apple-black">GPay Gifting</h3>
@@ -524,7 +692,7 @@
         </div>
 
         <!-- Case 2: Search Campus Guild (Google Green) -->
-        <div class="rounded-2xl bg-white/85 backdrop-blur-md border border-black/[0.08] shadow-sm border-t-2 border-t-[#34A853] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#34A853] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <h3 class="text-base font-bold text-apple-black">Search Campus Guild</h3>
@@ -540,7 +708,7 @@
         </div>
 
         <!-- Case 3: Shorts Smart Bar (Google Red) -->
-        <div class="rounded-2xl bg-white/85 backdrop-blur-md border border-black/[0.08] shadow-sm border-t-2 border-t-[#EA4335] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#EA4335] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <h3 class="text-base font-bold text-apple-black">Shorts Smart Bar</h3>
@@ -556,7 +724,7 @@
         </div>
 
         <!-- Case 4: Meet Couple Pack (Google Yellow/Amber) -->
-        <div class="rounded-2xl bg-white/85 backdrop-blur-md border border-black/[0.08] shadow-sm border-t-2 border-t-[#FBBC05] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+        <div class="rounded-2xl bg-white/68 backdrop-blur-xl border border-white/85 shadow-[0_14px_34px_-14px_rgba(30,41,59,0.12)] border-t-2 border-t-[#FBBC05] p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5">
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <h3 class="text-base font-bold text-apple-black">Meet Couple Pack</h3>
@@ -593,15 +761,13 @@
   <!-- ========================================================= -->
   <!-- SECTION: OTT INDIA DISRUPTION (RESPONSIVE VIEWPORT WITH BG IMAGE SUPPORT) -->
   <!-- ========================================================= -->
-  <section id="ott-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden bg-white border-t border-black/[0.06]">
+  <section id="ott-strategy" class="py-12 sm:py-16 min-h-0 lg:min-h-screen flex flex-col justify-center px-4 sm:px-6 max-w-6xl mx-auto w-full relative overflow-hidden border-t border-slate-900/[0.06]">
     
-    <!-- User Uploaded OTT Streaming Landscape Background -->
-    <div id="ott-bg-container" class="absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
+    <!-- User Uploaded OTT Streaming Landscape Background (Masked smoothly on top so aurora flows seamlessly!) -->
+    <div id="ott-bg-container" class="ott-collage-mask absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
       <img src="assets/ott_background.jpg" alt="OTT India Streaming Platforms Landscape" 
-           class="w-full max-w-4xl h-auto object-contain opacity-[0.16] mix-blend-multiply select-none translate-y-12 sm:translate-y-16" />
+           class="w-full max-w-4xl h-auto object-contain opacity-[0.18] mix-blend-multiply select-none translate-y-12 sm:translate-y-16" />
     </div>
-    <!-- Soft white fade behind header so subtitle stays razor-sharp with zero logo overlap -->
-    <div class="absolute inset-x-0 top-0 h-56 sm:h-64 bg-gradient-to-b from-white via-white/95 to-transparent pointer-events-none z-[1]"></div>
 
     <div class="relative z-10 w-full max-w-5xl mx-auto">
       
@@ -620,19 +786,19 @@
 
       <!-- 4 Compact Market Metrics Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 max-w-3xl mx-auto">
-        <div class="p-3 rounded-xl bg-black/[0.02] border border-black/[0.06] text-center">
+        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
           <div class="text-xl sm:text-2xl font-black text-apple-black">600M+</div>
           <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Addressable Users</div>
         </div>
-        <div class="p-3 rounded-xl bg-black/[0.02] border border-black/[0.06] text-center">
+        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
           <div class="text-xl sm:text-2xl font-black text-red-600">₹8,700 Cr</div>
           <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Piracy Leak</div>
         </div>
-        <div class="p-3 rounded-xl bg-black/[0.02] border border-black/[0.06] text-center">
+        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
           <div class="text-xl sm:text-2xl font-black text-apple-black">24%</div>
           <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Paid Conversion</div>
         </div>
-        <div class="p-3 rounded-xl bg-black/[0.02] border border-black/[0.06] text-center">
+        <div class="p-3 rounded-xl bg-white/65 backdrop-blur-lg border border-white/85 shadow-[0_8px_24px_-12px_rgba(30,41,59,0.10)] text-center">
           <div class="text-xl sm:text-2xl font-black text-blue-600">16%</div>
           <div class="text-[10px] font-mono text-apple-gray uppercase tracking-wider mt-0.5">Revenue CAGR</div>
         </div>
@@ -642,7 +808,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         
         <!-- Cluster 1: Habit & Release -->
-        <div class="p-4 rounded-xl bg-white/80 backdrop-blur-sm border border-black/[0.06] shadow-sm flex flex-col justify-between">
+        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-600 mb-2.5 font-mono">
             Habit & Release
           </h4>
@@ -654,7 +820,7 @@
         </div>
 
         <!-- Cluster 2: Localization -->
-        <div class="p-4 rounded-xl bg-white/80 backdrop-blur-sm border border-black/[0.06] shadow-sm flex flex-col justify-between">
+        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-2.5 font-mono">
             Localization
           </h4>
@@ -666,7 +832,7 @@
         </div>
 
         <!-- Cluster 3: IP Defense -->
-        <div class="p-4 rounded-xl bg-white/80 backdrop-blur-sm border border-black/[0.06] shadow-sm flex flex-col justify-between">
+        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-600 mb-2.5 font-mono">
             IP Defense
           </h4>
@@ -678,7 +844,7 @@
         </div>
 
         <!-- Cluster 4: Sachet Pricing -->
-        <div class="p-4 rounded-xl bg-white/80 backdrop-blur-sm border border-black/[0.06] shadow-sm flex flex-col justify-between">
+        <div class="p-4 rounded-xl bg-white/66 backdrop-blur-xl border border-white/85 shadow-[0_12px_30px_-14px_rgba(30,41,59,0.12)] flex flex-col justify-between">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-2.5 font-mono">
             Sachet Pricing
           </h4>
@@ -714,7 +880,7 @@
   <!-- ========================================================= -->
   <!-- SECTION: ABOUT ASHOKKUMAR S (ADAPTIVE COMPACT KEYNOTE LAYOUT) -->
   <!-- ========================================================= -->
-  <section id="about" class="py-10 lg:py-8 min-h-0 lg:min-h-screen flex flex-col justify-center lg:justify-between px-4 sm:px-6 max-w-5xl mx-auto w-full relative gap-5 lg:gap-0">
+  <section id="about" class="py-10 lg:py-8 min-h-0 lg:min-h-screen flex flex-col justify-center lg:justify-between px-4 sm:px-6 max-w-5xl mx-auto w-full relative gap-5 lg:gap-0 border-t border-slate-900/[0.06]">
     
     <div>
       <!-- Section Header (Clean Apple Keynote Headline) -->
@@ -874,12 +1040,163 @@
 
   </section>
 
+  </main>
+
   <!-- ========================================================= -->
   <!-- APPLE STICKY SCROLL JAVASCRIPT (ZERO BLINK 3-APP CROSSFADE) -->
   <!-- ========================================================= -->
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
+
+    // Scroll Progress Hairline
+    const progressBar = document.getElementById('scroll-progress-bar');
+    function updateScrollProgress() {
+      if (!progressBar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(Math.max((window.scrollY / docHeight) * 100, 0), 100) : 0;
+      progressBar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    // Live Ambient Constellation Canvas (Systems-Architecture Aesthetic, 60 FPS GPU-light)
+    (function initLiveCanvas() {
+      const canvas = document.getElementById('live-network-canvas');
+      const cursorGlow = document.getElementById('cursor-glow');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      const palette = [
+        'rgba(0, 113, 227, 0.42)',
+        'rgba(139, 92, 246, 0.40)',
+        'rgba(16, 185, 129, 0.36)',
+        'rgba(236, 72, 153, 0.32)'
+      ];
+
+      let width = 0, height = 0, dpr = 1;
+      const nodeCount = isMobile ? 28 : 58;
+      const linkDist = isMobile ? 115 : 155;
+      const pointer = { x: -9999, y: -9999, active: false };
+      let nodes = [];
+      let rafId = null;
+      let running = true;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seed() {
+        nodes = Array.from({ length: nodeCount }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: 1.8 + Math.random() * 2.2,
+          color: palette[i % palette.length]
+        }));
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!reduced) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < -10) a.x = width + 10;
+            if (a.x > width + 10) a.x = -10;
+            if (a.y < -10) a.y = height + 10;
+            if (a.y > height + 10) a.y = -10;
+          }
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const d = Math.hypot(dx, dy);
+            if (d < linkDist) {
+              const alpha = (1 - d / linkDist) * 0.17;
+              ctx.strokeStyle = 'rgba(99, 102, 241, ' + alpha.toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          // Subtle cursor connection on desktop
+          if (pointer.active && !reduced) {
+            const dx = a.x - pointer.x;
+            const dy = a.y - pointer.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 175) {
+              const alpha = (1 - d / 175) * 0.28;
+              ctx.strokeStyle = 'rgba(0, 113, 227, ' + alpha.toFixed(3) + ')';
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+          }
+
+          // Draw node
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = a.color;
+          ctx.fill();
+        }
+
+        if (!reduced && running) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        if (reduced) drawFrame();
+      }, { passive: true });
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        if (cursorGlow) {
+          cursorGlow.style.left = e.clientX + 'px';
+          cursorGlow.style.top = e.clientY + 'px';
+        }
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          running = false;
+          if (rafId) cancelAnimationFrame(rafId);
+        } else if (!reduced) {
+          running = true;
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      });
+
+      resize();
+      seed();
+      drawFrame();
+    })();
+
 
     // Scroll-driven 3-App iFrame Screen Crossfade (Tuning Music -> Flux -> OneBank)
     const stage = document.getElementById('streaming-stage');
