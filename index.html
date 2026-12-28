@@ -250,19 +250,10 @@
     /* ========================================================= */
     .earth-dome-stage {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 210px;
+      inset: 0;
       z-index: 1;
       pointer-events: none;
       overflow: hidden;
-    }
-    @media (min-width: 640px) {
-      .earth-dome-stage { height: 250px; }
-    }
-    @media (min-width: 1024px) {
-      .earth-dome-stage { height: 280px; }
     }
 
     .earth-globe-holder {
@@ -324,8 +315,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 92px;
-      background: linear-gradient(to top, rgba(2, 5, 16, 0.88) 0%, rgba(2, 5, 16, 0.52) 52%, transparent 100%);
+      height: 116px;
+      background: linear-gradient(to top, rgba(2, 5, 16, 0.94) 0%, rgba(2, 5, 16, 0.72) 44%, rgba(2, 5, 16, 0.24) 76%, transparent 100%);
     }
 
     /* Subtle text shadow for readability over stars/Earth */
