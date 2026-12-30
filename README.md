@@ -1,10 +1,10 @@
-# Ashokkumar S — Master Product Portfolio
+# Ashok Kumar S — Master Product Portfolio
 
 [![Live Site](https://img.shields.io/badge/Live_Portfolio-ashokkumarone.github.io-gold?style=for-the-badge&logo=google-chrome)](https://ashokkumarone.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ashokkumarone-0077b5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/ashokkumarone)
 [![GitHub](https://img.shields.io/badge/GitHub-ashokkumarone-181717?style=for-the-badge&logo=github)](https://github.com/ashokkumarone)
 
-Executive personal portfolio website of **Ashokkumar S** — Associate Product Manager, Product Strategist, and Ex-Personal Banker (DBS Bank India Ltd).
+Executive personal portfolio website of **Ashok Kumar S** — Associate Product Manager, Product Strategist, and Ex-Personal Banker (DBS Bank India Ltd).
 
 Featuring 5 flagship product solutions with PRDs, market frameworks, data models, and live production React applications.
 
